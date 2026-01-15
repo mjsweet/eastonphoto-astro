@@ -4,7 +4,9 @@ import Hero from '../../components/Hero.astro';
 import CTASection from '../../components/CTASection.astro';
 import { getCollection } from 'astro:content';
 
+// In dev mode, show all posts. In production, only show published posts.
 const allPosts = await getCollection('blog', ({ data }) => {
+  if (import.meta.env.DEV) return true;
   return data.publishDate <= new Date();
 });
 
