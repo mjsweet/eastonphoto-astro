@@ -1,0 +1,185 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import GalleryGrid from '../../components/GalleryGrid.astro';
+import CTASection from '../../components/CTASection.astro';
+import Button from '../../components/Button.astro';
+
+const galleryImages = [
+  { src: '/images/photos/LIM-.jpg', alt: 'Gold Coast wedding ceremony' },
+  { src: '/images/photos/Easton-GladesExpo-0340.jpg', alt: 'Wedding at The Glades venue' },
+  { src: '/images/photos/LIM-5076.jpg', alt: 'Couple portrait on the Gold Coast' },
+  { src: '/images/photos/LIM-5554.jpg', alt: 'Sunset wedding photos at the beach' },
+];
+
+const venues = [
+  'The Glades Golf Course',
+  'Sanctuary Cove',
+  'Burleigh Heads',
+  'Currumbin Beach',
+  'Tamborine Mountain',
+  'Springbrook',
+  'Main Beach',
+  'Hope Island',
+  'Coolangatta',
+  'Tweed Heads',
+];
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "Wedding Photography",
+  "name": "Gold Coast Wedding Photographer",
+  "description": "Professional wedding photography services on the Gold Coast by local experts Joshua and Katrina Easton.",
+  "provider": {
+    "@id": "https://eastonphoto.com/#organization"
+  },
+  "areaServed": {
+    "@type": "City",
+    "name": "Gold Coast"
+  }
+};
+---
+
+<BaseLayout
+  title="Gold Coast Wedding Photographer | Local Venue Experts"
+  description="Gold Coast wedding photography by local experts Joshua and Katrina Easton. We know every venue from Burleigh to Sanctuary Cove. View our portfolio and enquire today."
+  schema={serviceSchema}
+>
+  <!-- Hero -->
+  <Hero
+    title="Gold Coast Wedding Photographer"
+    subtitle="Local expertise meets world-class photography. We know the Gold Coast intimately and capture stunning weddings at venues across the region."
+    image="/images/photos/LIM-5554.jpg"
+    imageAlt="Gold Coast wedding photography"
+    badge="From $1,500"
+    primaryCta={{ text: 'Check Availability', href: '/contact/' }}
+    size="lg"
+  />
+
+  <!-- Introduction -->
+  <section class="section-padding">
+    <div class="container-narrow">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-6 text-center">
+        Your Local Gold Coast Wedding Photographers
+      </h2>
+      <div class="prose-custom text-lg text-center">
+        <p>
+          The Gold Coast is our home. After 15+ years photographing weddings here, we know every venue, every beach, every hidden spot with perfect light.
+        </p>
+        <p>
+          From beachside ceremonies at Burleigh to elegant receptions at Sanctuary Cove, from intimate hinterland weddings at Tamborine Mountain to waterfront celebrations at The Glades, we have captured love stories across the entire Gold Coast region.
+        </p>
+        <p>
+          Our local expertise means we know exactly where to find the best light at your venue, the quietest spots for portraits, and the hidden gems that will make your photos truly special.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Venues We Know -->
+  <section class="section-padding bg-neutral-50">
+    <div class="container-wide">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-6 text-center">
+        Venues We Know and Love
+      </h2>
+      <p class="text-lg text-neutral-600 text-center max-w-2xl mx-auto mb-12">
+        We have photographed weddings at venues throughout the Gold Coast region.
+      </p>
+
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+        {venues.map((venue) => (
+          <div class="bg-white p-4 rounded-lg text-center">
+            <span class="text-neutral-700">{venue}</span>
+          </div>
+        ))}
+      </div>
+
+      <p class="text-center text-neutral-600 mt-8">
+        Not seeing your venue? We photograph at locations throughout the Gold Coast and beyond.
+      </p>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="section-padding">
+    <div class="container-wide">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-12 text-center">
+        Gold Coast Wedding Gallery
+      </h2>
+      <GalleryGrid images={galleryImages} columns={2} />
+      <div class="text-center mt-10">
+        <Button href="/gallery/weddings/" variant="outline" size="lg">
+          View Full Wedding Gallery
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Local Matters -->
+  <section class="section-padding bg-neutral-900 text-white">
+    <div class="container-wide">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-serif font-semibold mb-6">
+            Why Local Knowledge Matters
+          </h2>
+          <div class="text-neutral-300 space-y-4">
+            <p>
+              <strong class="text-white">We know the light.</strong> After thousands of photos across the Gold Coast, we know exactly when and where the light will be perfect at your venue.
+            </p>
+            <p>
+              <strong class="text-white">We know the spots.</strong> Every beach, every lookout, every quiet corner. We have scouted locations so we can take you somewhere special.
+            </p>
+            <p>
+              <strong class="text-white">We know the vendors.</strong> We have worked alongside the best coordinators, florists and celebrants on the Gold Coast. Your day runs smoothly when everyone knows each other.
+            </p>
+            <p>
+              <strong class="text-white">We are always nearby.</strong> No travel delays, no accommodation logistics. We arrive fresh and ready to capture your day.
+            </p>
+          </div>
+        </div>
+        <div class="aspect-4/3 rounded-lg overflow-hidden">
+          <img
+            src="/images/photos/Easton-GladesExpo-0340.jpg"
+            alt="Wedding at The Glades on the Gold Coast"
+            class="w-full h-full object-cover"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Other Locations -->
+  <section class="section-padding">
+    <div class="container-narrow text-center">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-6">
+        Beyond the Gold Coast
+      </h2>
+      <div class="prose-custom text-lg mx-auto">
+        <p>
+          While the Gold Coast is home, we travel throughout Australia and internationally for weddings. We regularly photograph in Brisbane, Sydney and destination locations worldwide.
+        </p>
+      </div>
+      <div class="mt-8 flex flex-wrap justify-center gap-4">
+        <a href="/wedding-photography/" class="text-primary-600 hover:text-primary-700">
+          Wedding Photography Overview
+        </a>
+        <span class="text-neutral-300">|</span>
+        <a href="/wedding-photography/elopement/" class="text-primary-600 hover:text-primary-700">
+          Elopement Photography
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <CTASection
+    title="Planning a Gold Coast Wedding?"
+    description="We would love to hear about your day and discuss how we can capture your story."
+    primaryCta={{ text: 'Check Our Availability', href: '/contact/' }}
+    variant="default"
+    showContact={true}
+  />
+</BaseLayout>

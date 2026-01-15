@@ -1,0 +1,164 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import CTASection from '../../components/CTASection.astro';
+import Button from '../../components/Button.astro';
+---
+
+<BaseLayout
+  title="Family Portrait Photography Gold Coast"
+  description="Beautiful family portrait photography on the Gold Coast. Natural, relaxed sessions capturing genuine moments. Indoor and outdoor options available."
+>
+  <!-- Hero -->
+  <Hero
+    title="Family Portrait Photography"
+    subtitle="Families change constantly. Children grow. New members arrive. These stages deserve to be documented with beautiful, natural photographs."
+    image="/images/photos/slider_default_becky_2.jpg"
+    imageAlt="Family portrait photography on the Gold Coast"
+    badge="From $195"
+    primaryCta={{ text: 'Book Your Family Session', href: '/contact/' }}
+    size="lg"
+  />
+
+  <!-- Introduction -->
+  <section class="section-padding">
+    <div class="container-narrow">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-6 text-center">
+        Capturing the Chaos and the Cuddles
+      </h2>
+      <div class="prose-custom text-lg text-center">
+        <p>
+          Family sessions are rarely perfect in the traditional sense. Children do not want to sit still. Teenagers roll their eyes. Someone always blinks at the wrong moment.
+        </p>
+        <p>
+          But that is what makes them real. And that is what we capture: the genuine chaos, the spontaneous cuddles, the moments of connection that make your family unique.
+        </p>
+        <p>
+          Kate ran Ashford Studio, specialising in family and children's photography, before joining Joshua at Easton Photography. She brings years of experience working with families of all shapes and sizes.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- What We Capture -->
+  <section class="section-padding bg-neutral-50">
+    <div class="container-wide">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-12 text-center">
+        What We Capture
+      </h2>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="text-center">
+          <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+          </div>
+          <h3 class="font-semibold text-neutral-900 mb-2">Nuclear Families</h3>
+          <p class="text-neutral-600 text-sm">
+            Parents and children in natural, relaxed groupings.
+          </p>
+        </div>
+
+        <div class="text-center">
+          <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+          </div>
+          <h3 class="font-semibold text-neutral-900 mb-2">Extended Families</h3>
+          <p class="text-neutral-600 text-sm">
+            Grandparents, cousins, and multi-generational gatherings.
+          </p>
+        </div>
+
+        <div class="text-center">
+          <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="font-semibold text-neutral-900 mb-2">Children's Milestones</h3>
+          <p class="text-neutral-600 text-sm">
+            First birthdays, starting school, and growing up moments.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Approach -->
+  <section class="section-padding">
+    <div class="container-wide">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-6">
+            Experienced With Families
+          </h2>
+          <div class="space-y-4 text-neutral-600">
+            <p>
+              We know children do not follow instructions. They run, they squirm, they make silly faces. And that is perfectly fine with us.
+            </p>
+            <p>
+              We create environments where children can be themselves. We have patience in abundance. We know how to coax genuine smiles from teenagers. We capture moments that feel natural, not forced.
+            </p>
+            <p>
+              Whether it is a newborn session, a first birthday, or a family reunion with three generations, we adapt our approach to capture what matters most.
+            </p>
+          </div>
+          <div class="mt-8">
+            <Button href="/contact/" variant="primary" size="lg">
+              Book Your Family Session
+            </Button>
+          </div>
+        </div>
+        <div class="aspect-4/3 rounded-lg overflow-hidden bg-neutral-200">
+          <img
+            src="/images/photos/LIM-5136.jpg"
+            alt="Natural family portrait session"
+            class="w-full h-full object-cover"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location Options -->
+  <section class="section-padding bg-neutral-900 text-white">
+    <div class="container-narrow text-center">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold mb-8">
+        Location Options
+      </h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div>
+          <h3 class="font-semibold mb-2">Outdoor Sessions</h3>
+          <p class="text-neutral-300 text-sm">
+            Parks, beaches, and natural settings that provide beautiful backdrops.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold mb-2">Your Home</h3>
+          <p class="text-neutral-300 text-sm">
+            Lifestyle sessions in your own space, capturing your family in their natural environment.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold mb-2">Meaningful Places</h3>
+          <p class="text-neutral-300 text-sm">
+            A favourite park, the beach where you got engaged, or anywhere special to you.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <CTASection
+    title="Ready to Capture Your Family?"
+    description="Every family is unique. We would love to discuss your vision and create something special."
+    primaryCta={{ text: 'Get in Touch', href: '/contact/' }}
+    variant="default"
+    showContact={true}
+  />
+</BaseLayout>

@@ -1,0 +1,10 @@
+# Netlify redirects
+
+# Old URL redirects
+/weddings /wedding-photography/ 301
+/portraits /portrait-photography/ 301
+/honeymoons /honeymoon-photography/ 301
+/booth /partybooth/ 301
+/contact-us /contact/ 301
+/portfolio /gallery/ 301
+/blog/category/* /blog/ 301

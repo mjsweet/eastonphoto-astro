@@ -1,0 +1,211 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import GalleryGrid from '../components/GalleryGrid.astro';
+import CTASection from '../components/CTASection.astro';
+import Button from '../components/Button.astro';
+
+const inclusions = [
+  '2 or more hours of photography',
+  'Professional Canon camera and studio lighting',
+  'Fun props: chalkboard speech bubbles, hats, wigs, moustaches and more',
+  'High-resolution images suitable for printing and sharing',
+  'USB with all images plus online gallery for guest access',
+  'Groups of 1 to 8 people per photograph',
+];
+
+const galleryImages = [
+  { src: '/images/photos/Jeffrey02-1086-120623.jpg', alt: 'Party booth entertainment' },
+  { src: '/images/photos/Jeffrey02-1027-120623.jpg', alt: 'Fun party photos' },
+  { src: '/images/photos/Jeffrey02-0918-120623-680x453.jpg', alt: 'Event photography' },
+];
+
+const perfectFor = [
+  'Wedding receptions',
+  'Milestone birthday parties',
+  'Corporate events and Christmas parties',
+  'Engagement parties',
+  'School formals and graduations',
+  'Any celebration that deserves great photos',
+];
+---
+
+<BaseLayout
+  title="Photo Booth Hire Gold Coast | Weddings and Events | From $395"
+  description="Professional photo booth entertainment for Gold Coast weddings and events from $395. 2+ hours photography, props, professional lighting and online gallery. Book Easton Photography's Party Booth."
+>
+  <!-- Hero -->
+  <Hero
+    title="Party Booth Entertainment for Your Event"
+    subtitle="Professional photo booth fun for weddings, birthdays and corporate functions. High-quality images, entertaining props and an online gallery for sharing."
+    image="/images/photos/Jeffrey02-1086-120623.jpg"
+    imageAlt="Party booth photography at events"
+    badge="From $395"
+    primaryCta={{ text: 'Book Your Party Booth', href: '/contact/' }}
+    size="lg"
+  />
+
+  <!-- Introduction -->
+  <section class="section-padding">
+    <div class="container-narrow">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-6 text-center">
+        Add Unforgettable Fun to Your Celebration
+      </h2>
+      <div class="prose-custom text-lg text-center">
+        <p>
+          Guests love photo booths. They provide entertainment, create keepsakes and generate images that capture the genuine joy of your celebration.
+        </p>
+        <p>
+          Our Party Booth is different from typical photo booth hire. We use professional photography equipment and lighting to create high-quality images, not grainy snapshots. Your guests get fun entertainment. You get photographs worth keeping.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- What's Included -->
+  <section class="section-padding bg-neutral-50">
+    <div class="container-wide">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-12 text-center">
+        What Your Party Booth Includes
+      </h2>
+
+      <div class="max-w-2xl mx-auto">
+        <ul class="space-y-4">
+          {inclusions.map((item) => (
+            <li class="flex items-start gap-4 bg-white p-4 rounded-lg shadow-sm">
+              <svg class="w-6 h-6 text-primary-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              <span class="text-neutral-700">{item}</span>
+            </li>
+          ))}
+        </ul>
+        <div class="mt-8 text-center">
+          <span class="text-3xl font-serif font-semibold text-primary-700">From $395</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="section-padding">
+    <div class="container-wide">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-12 text-center">
+        How the Party Booth Works
+      </h2>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="text-center">
+          <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-6">
+            <span class="text-2xl font-semibold text-primary-600">1</span>
+          </div>
+          <h3 class="font-semibold text-neutral-900 mb-3">Setup</h3>
+          <p class="text-neutral-600">
+            We arrive before your event and set up a mini-studio. We need approximately 3m x 3m of space and access to a power outlet. Indoor or covered outdoor locations work best.
+          </p>
+        </div>
+
+        <div class="text-center">
+          <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-6">
+            <span class="text-2xl font-semibold text-primary-600">2</span>
+          </div>
+          <h3 class="font-semibold text-neutral-900 mb-3">Entertainment</h3>
+          <p class="text-neutral-600">
+            Throughout your event, guests visit the booth whenever they like. We guide them through poses, hand out props and capture the fun.
+          </p>
+        </div>
+
+        <div class="text-center">
+          <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-6">
+            <span class="text-2xl font-semibold text-primary-600">3</span>
+          </div>
+          <h3 class="font-semibold text-neutral-900 mb-3">Delivery</h3>
+          <p class="text-neutral-600">
+            After your event, you receive all high-resolution images on USB plus access to an online gallery. Share the link with guests so everyone can download their favourites.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="section-padding bg-neutral-900 text-white">
+    <div class="container-wide">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold mb-12 text-center">
+        Party Booth Gallery
+      </h2>
+      <GalleryGrid images={galleryImages} columns={3} />
+    </div>
+  </section>
+
+  <!-- Why Simple Props Work -->
+  <section class="section-padding">
+    <div class="container-narrow text-center">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-6">
+        Why Simple Props Create the Best Photos
+      </h2>
+      <div class="prose-custom text-lg mx-auto">
+        <p>
+          After photographing dozens of events, we have learned something important: the simplest props work best.
+        </p>
+        <p>
+          A chalkboard speech bubble. A silly hat. A fake moustache. These give guests a reason to approach the booth. They break the ice. They encourage playfulness.
+        </p>
+        <p>
+          The result? Natural, joyful photographs that capture the genuine spirit of your celebration.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Perfect For -->
+  <section class="section-padding bg-neutral-50">
+    <div class="container-wide">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-12 text-center">
+        Perfect For
+      </h2>
+
+      <div class="max-w-3xl mx-auto grid grid-cols-2 md:grid-cols-3 gap-4">
+        {perfectFor.map((item) => (
+          <div class="flex items-center gap-3 bg-white p-4 rounded-lg shadow-sm">
+            <svg class="w-5 h-5 text-primary-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            <span class="text-neutral-700 text-sm">{item}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="section-padding">
+    <div class="container-narrow text-center">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-6">
+        Investment
+      </h2>
+      <div class="prose-custom text-lg mx-auto">
+        <p>
+          <strong>Party Booth:</strong> From $395 for 2+ hours
+        </p>
+        <p>
+          Pricing varies based on duration and location. Contact us to discuss your event and receive a customised quote.
+        </p>
+      </div>
+      <div class="mt-8">
+        <Button href="/contact/" variant="primary" size="lg">
+          Get Your Party Booth Quote
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <CTASection
+    title="Ready to Add Some Fun?"
+    description="Tell us about your event and we will create a party booth experience your guests will love."
+    primaryCta={{ text: 'Book Your Party Booth', href: '/contact/' }}
+    variant="dark"
+    showContact={true}
+  />
+</BaseLayout>

@@ -1,0 +1,83 @@
+---
+interface FAQItem {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  items: FAQItem[];
+  allowMultiple?: boolean;
+}
+
+const { items, allowMultiple = false } = Astro.props;
+---
+
+<div class="divide-y divide-neutral-200" id="faq-container" data-allow-multiple={allowMultiple}>
+  {items.map((item, index) => (
+    <div class="faq-item" data-faq-item={index}>
+      <button
+        type="button"
+        class="w-full flex items-center justify-between py-5 text-left focus-ring rounded-md -mx-2 px-2"
+        aria-expanded="false"
+        aria-controls={`faq-answer-${index}`}
+        data-faq-trigger={index}
+      >
+        <span class="font-medium text-neutral-900 pr-4">{item.question}</span>
+        <span class="flex-shrink-0 ml-4" data-faq-icon={index}>
+          <svg class="w-5 h-5 text-neutral-500 transform transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </span>
+      </button>
+      <div
+        id={`faq-answer-${index}`}
+        class="overflow-hidden transition-all duration-300 max-h-0"
+        data-faq-content={index}
+      >
+        <div class="pb-5 text-neutral-600 prose-custom">
+          <Fragment set:html={item.answer} />
+        </div>
+      </div>
+    </div>
+  ))}
+</div>
+
+<script>
+  const container = document.getElementById('faq-container');
+  const allowMultiple = container?.dataset.allowMultiple === 'true';
+  const triggers = document.querySelectorAll('[data-faq-trigger]');
+
+  triggers.forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const index = trigger.getAttribute('data-faq-trigger');
+      const content = document.querySelector(`[data-faq-content="${index}"]`) as HTMLElement;
+      const icon = document.querySelector(`[data-faq-icon="${index}"]`) as HTMLElement;
+      const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+
+      // Close others if not allowing multiple
+      if (!allowMultiple && !isExpanded) {
+        triggers.forEach((t) => {
+          const i = t.getAttribute('data-faq-trigger');
+          if (i !== index) {
+            t.setAttribute('aria-expanded', 'false');
+            const c = document.querySelector(`[data-faq-content="${i}"]`) as HTMLElement;
+            const ic = document.querySelector(`[data-faq-icon="${i}"]`) as HTMLElement;
+            if (c) c.style.maxHeight = '0';
+            if (ic) ic.style.transform = 'rotate(0deg)';
+          }
+        });
+      }
+
+      // Toggle current
+      if (isExpanded) {
+        trigger.setAttribute('aria-expanded', 'false');
+        if (content) content.style.maxHeight = '0';
+        if (icon) icon.style.transform = 'rotate(0deg)';
+      } else {
+        trigger.setAttribute('aria-expanded', 'true');
+        if (content) content.style.maxHeight = content.scrollHeight + 'px';
+        if (icon) icon.style.transform = 'rotate(180deg)';
+      }
+    });
+  });
+</script>

@@ -1,0 +1,163 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import FAQ from '../components/FAQ.astro';
+import CTASection from '../components/CTASection.astro';
+
+const bookingFaqs = [
+  {
+    question: 'How do I book Easton Photography for our wedding?',
+    answer: 'Contact us through the online form, email or phone. We take bookings on a first come, first serve basis. To secure your date, a reservation deposit is required with the balance to be paid 14 days prior to the session.',
+  },
+  {
+    question: 'How far in advance should we book?',
+    answer: 'Popular dates book 6 to 12 months in advance, particularly during spring and autumn. Contact us early to check availability.',
+  },
+  {
+    question: 'What deposit is required?',
+    answer: 'A reservation deposit is required to secure your date. The exact amount depends on your package and will be confirmed when you receive your quote.',
+  },
+  {
+    question: 'What payment methods do you accept?',
+    answer: 'We accept bank transfer and credit card payments. Payment details are provided when you confirm your booking.',
+  },
+];
+
+const weddingFaqs = [
+  {
+    question: 'How many weddings would you shoot in one day?',
+    answer: 'One. We dedicate our full attention to each couple on their wedding day. We never book multiple weddings on the same day.',
+  },
+  {
+    question: 'Do you travel for weddings or other photo appointments?',
+    answer: 'Yes! We travel throughout Australia and internationally for clients. We have captured weddings in Bali, Germany, Switzerland, the UK, Italy and Fiji. We typically request that flights, accommodation and rental car costs be covered.',
+  },
+  {
+    question: 'How many photographers will be there?',
+    answer: 'As a husband-wife team, we often work together at weddings. This allows us to capture both sides of your celebration simultaneously. For smaller weddings or specific packages, one of us may cover your day solo.',
+  },
+  {
+    question: 'Can we request specific shots?',
+    answer: 'Absolutely. We always discuss your must-have shots during our pre-wedding meeting. Share your list with us and we will ensure those moments are captured.',
+  },
+];
+
+const deliveryFaqs = [
+  {
+    question: 'When do we get to see our photos?',
+    answer: 'Photos are usually delivered 4-6 weeks after your wedding or within 2 weeks of a portrait session. Featured work may appear on the blog within a week.',
+  },
+  {
+    question: 'How many photos will we receive?',
+    answer: 'As many as we can! We view each wedding as an opportunity to document the couple\'s romantic journey. Final galleries typically include hundreds of edited images.',
+  },
+  {
+    question: 'Do we get digital files and print rights?',
+    answer: 'Yes. All packages include high-resolution digital files with full print rights. You can print as many copies as you like for personal use.',
+  },
+  {
+    question: 'How are photos delivered?',
+    answer: 'Photos are delivered via an online gallery where you can download your images. USB delivery is also available upon request.',
+  },
+];
+
+const technicalFaqs = [
+  {
+    question: 'What equipment do you use?',
+    answer: 'We use professional Canon cameras and lenses, plus fun props for party booth services. Multiple camera bodies ensure we never miss a moment, and professional-grade equipment handles challenging lighting conditions.',
+  },
+  {
+    question: 'How would you describe your photography style?',
+    answer: 'Relaxed, elegant and fun. We capture timeless, photo-journalistic images that tell the story of your day. No forced poses, no cheese. Just you, in your best light.',
+  },
+  {
+    question: 'What if it rains on our wedding day?',
+    answer: 'Rain can create beautiful, dramatic photographs! We have experience shooting in all weather conditions and always have backup plans. Some of our favourite wedding photos have been captured in the rain.',
+  },
+  {
+    question: 'What should we wear for a portrait session?',
+    answer: 'We provide guidance during your pre-session consultation. Generally, we recommend solid colours, layers, and outfits that make you feel comfortable and confident. Avoid bold patterns and logos.',
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    ...bookingFaqs,
+    ...weddingFaqs,
+    ...deliveryFaqs,
+    ...technicalFaqs,
+  ].map((faq) => ({
+    "@type": "Question",
+    "name": faq.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.answer,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title="FAQ | Wedding Photography Questions"
+  description="Frequently asked questions about Easton Photography. Learn about our process, pricing, travel policy, and what to expect from your photography session."
+  schema={faqSchema}
+>
+  <!-- Hero -->
+  <Hero
+    title="Frequently Asked Questions"
+    subtitle="Everything you need to know about working with us."
+    size="sm"
+    align="center"
+  />
+
+  <!-- Booking Questions -->
+  <section class="section-padding">
+    <div class="container-narrow">
+      <h2 class="text-2xl md:text-3xl font-serif font-semibold text-neutral-900 mb-8">
+        Booking and Payment
+      </h2>
+      <FAQ items={bookingFaqs} allowMultiple={true} />
+    </div>
+  </section>
+
+  <!-- Wedding Questions -->
+  <section class="section-padding bg-neutral-50">
+    <div class="container-narrow">
+      <h2 class="text-2xl md:text-3xl font-serif font-semibold text-neutral-900 mb-8">
+        Wedding Photography
+      </h2>
+      <FAQ items={weddingFaqs} allowMultiple={true} />
+    </div>
+  </section>
+
+  <!-- Delivery Questions -->
+  <section class="section-padding">
+    <div class="container-narrow">
+      <h2 class="text-2xl md:text-3xl font-serif font-semibold text-neutral-900 mb-8">
+        Sessions and Delivery
+      </h2>
+      <FAQ items={deliveryFaqs} allowMultiple={true} />
+    </div>
+  </section>
+
+  <!-- Technical Questions -->
+  <section class="section-padding bg-neutral-50">
+    <div class="container-narrow">
+      <h2 class="text-2xl md:text-3xl font-serif font-semibold text-neutral-900 mb-8">
+        Technical and Style
+      </h2>
+      <FAQ items={technicalFaqs} allowMultiple={true} />
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <CTASection
+    title="Still Have Questions?"
+    description="We are happy to answer any questions you have. Get in touch and we will respond personally."
+    primaryCta={{ text: 'Contact Us', href: '/contact/' }}
+    variant="dark"
+    showContact={true}
+  />
+</BaseLayout>

@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import CTASection from '../../components/CTASection.astro';
+
+const categories = [
+  {
+    name: 'Weddings',
+    description: 'Timeless wedding photography capturing real moments and genuine emotion.',
+    image: '/images/photos/LIM-5554.jpg',
+    imageAlt: 'Wedding photography on the Gold Coast',
+    href: '/gallery/weddings/',
+  },
+  {
+    name: 'Portraits',
+    description: 'Engagement sessions, family portraits and personal milestones.',
+    image: '/images/photos/slider_default_becky_2.jpg',
+    imageAlt: 'Portrait photography session',
+    href: '/gallery/portraits/',
+  },
+  {
+    name: 'Honeymoon',
+    description: 'Romantic couple photography celebrating newlywed adventures.',
+    image: '/images/photos/europeswiss-8_blog.jpeg',
+    imageAlt: 'Honeymoon photography in scenic location',
+    href: '/gallery/honeymoon/',
+  },
+];
+
+const gallerySchema = {
+  "@context": "https://schema.org",
+  "@type": "ImageGallery",
+  "name": "Easton Photography Portfolio",
+  "description": "Browse Easton Photography's portfolio of weddings, portraits and honeymoon sessions.",
+  "url": "https://eastonphoto.com/gallery/",
+  "author": { "@id": "https://eastonphoto.com/#organization" }
+};
+---
+
+<BaseLayout
+  title="Photography Portfolio | Weddings, Portraits and More"
+  description="Browse Easton Photography's portfolio of weddings, portraits and honeymoon sessions. Gold Coast and destination photography by Joshua and Katrina Easton."
+  schema={gallerySchema}
+>
+  <!-- Hero -->
+  <Hero
+    title="Our Photography Gallery"
+    subtitle="Browse our collection of weddings, portraits and honeymoon sessions. Every image tells a story of love, connection and celebration."
+    size="sm"
+    align="center"
+  />
+
+  <!-- Categories -->
+  <section class="section-padding">
+    <div class="container-wide">
+      <div class="grid md:grid-cols-3 gap-8">
+        {categories.map((category) => (
+          <a
+            href={category.href}
+            class="group relative aspect-4/3 rounded-lg overflow-hidden"
+          >
+            <img
+              src={category.image}
+              alt={category.imageAlt}
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-neutral-900/80 via-neutral-900/20 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
+              <h2 class="text-2xl font-serif font-semibold mb-2 group-hover:text-primary-300 transition-colors">
+                {category.name}
+              </h2>
+              <p class="text-neutral-200 text-sm">
+                {category.description}
+              </p>
+              <span class="inline-flex items-center gap-2 mt-4 text-sm font-medium text-primary-300 group-hover:text-primary-200 transition-colors">
+                View Gallery
+                <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <CTASection
+    title="Love What You See?"
+    description="We would love to capture your story. Get in touch to discuss your photography needs."
+    primaryCta={{ text: 'Start the Conversation', href: '/contact/' }}
+    variant="default"
+    showContact={true}
+  />
+</BaseLayout>

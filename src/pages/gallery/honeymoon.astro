@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import GalleryGrid from '../../components/GalleryGrid.astro';
+import CTASection from '../../components/CTASection.astro';
+
+const images = [
+  { src: '/images/photos/europeswiss-8_blog.jpeg', alt: 'Romantic honeymoon in the Swiss Alps' },
+  { src: '/images/photos/LIM-5554.jpg', alt: 'Couple portrait at sunset' },
+  { src: '/images/photos/LIM-5076.jpg', alt: 'Romantic beach photography' },
+  { src: '/images/photos/LIM-4747.jpg', alt: 'Honeymoon couple portrait' },
+];
+---
+
+<BaseLayout
+  title="Honeymoon Photography Gallery | Gold Coast"
+  description="View our honeymoon photography gallery. Beautiful couples celebrating their honeymoon on the Gold Coast. Book your session today."
+>
+  <!-- Hero -->
+  <Hero
+    title="Honeymoon Photography Gallery"
+    subtitle="Romantic photography celebrating newlywed adventures. From Gold Coast beaches to international destinations."
+    image="/images/photos/europeswiss-8_blog.jpeg"
+    imageAlt="Honeymoon photography portfolio"
+    size="md"
+  />
+
+  <!-- Gallery -->
+  <section class="section-padding">
+    <div class="container-wide">
+      <GalleryGrid images={images} columns={2} />
+    </div>
+  </section>
+
+  <!-- Locations -->
+  <section class="section-padding bg-neutral-50">
+    <div class="container-narrow text-center">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-6">
+        Gold Coast Honeymoon Photography
+      </h2>
+      <div class="prose-custom text-lg mx-auto">
+        <p>
+          The Gold Coast offers stunning locations for honeymoon photography. From pristine beaches to lush rainforest, we know the perfect spots to capture your romantic getaway.
+        </p>
+        <p>
+          Our $495 honeymoon package includes a one-hour session and 100 professionally edited photographs delivered in both colour and black and white.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <CTASection
+    title="Celebrating Your Honeymoon?"
+    description="Book a photography session to capture your first adventure as newlyweds."
+    primaryCta={{ text: 'Book Your Session', href: '/contact/' }}
+    secondaryCta={{ text: 'Learn More', href: '/honeymoon-photography/' }}
+    variant="dark"
+    showContact={true}
+  />
+</BaseLayout>

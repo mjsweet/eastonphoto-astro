@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import GalleryGrid from '../../components/GalleryGrid.astro';
+import CTASection from '../../components/CTASection.astro';
+import { getCollection } from 'astro:content';
+
+const galleryEntries = await getCollection('gallery', ({ data }) => data.category === 'weddings');
+
+const images = [
+  { src: '/images/photos/LIM-.jpg', alt: 'Wedding ceremony at Gold Coast lighthouse' },
+  { src: '/images/photos/LIM-4747.jpg', alt: 'Bride and groom portrait' },
+  { src: '/images/photos/Easton-GladesExpo-0340.jpg', alt: 'Wedding at The Glades venue' },
+  { src: '/images/photos/Jeffrey02-1027-120623.jpg', alt: 'Wedding ceremony details' },
+  { src: '/images/photos/LIM-5076.jpg', alt: 'First kiss as husband and wife' },
+  { src: '/images/photos/Jeffrey02-1086-120623.jpg', alt: 'Joyful wedding celebration' },
+  { src: '/images/photos/LIM-5554.jpg', alt: 'Sunset wedding portraits' },
+  { src: '/images/photos/LIM-5136.jpg', alt: 'Bridal party moments' },
+  { src: '/images/photos/Jeffrey02-0918-120623-680x453.jpg', alt: 'Wedding reception joy' },
+  { src: '/images/photos/LIM-4757.jpg', alt: 'Romantic couple portrait' },
+];
+---
+
+<BaseLayout
+  title="Wedding Photography Gallery | Gold Coast Venues"
+  description="View our wedding photography portfolio featuring Gold Coast venues and destinations. Real weddings by Joshua and Katrina Easton. Get inspired for your day."
+>
+  <!-- Hero -->
+  <Hero
+    title="Wedding Photography Gallery"
+    subtitle="Real weddings, real moments, real love. Browse our collection of wedding photography from Gold Coast venues and destinations worldwide."
+    image="/images/photos/LIM-5554.jpg"
+    imageAlt="Wedding photography portfolio"
+    size="md"
+  />
+
+  <!-- Gallery -->
+  <section class="section-padding">
+    <div class="container-wide">
+      <GalleryGrid images={images} columns={3} />
+    </div>
+  </section>
+
+  <!-- Featured Weddings -->
+  {galleryEntries.length > 0 && (
+    <section class="section-padding bg-neutral-50">
+      <div class="container-wide">
+        <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-12 text-center">
+          Featured Wedding Stories
+        </h2>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {galleryEntries.map((entry) => (
+            <a
+              href={`/gallery/${entry.slug}/`}
+              class="group bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-lg transition-shadow"
+            >
+              <div class="aspect-4/3 overflow-hidden">
+                <img
+                  src={entry.data.coverImage}
+                  alt={entry.data.coverImageAlt}
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  loading="lazy"
+                />
+              </div>
+              <div class="p-6">
+                <h3 class="font-serif text-xl font-semibold text-neutral-900 group-hover:text-primary-600 transition-colors">
+                  {entry.data.title}
+                </h3>
+                <p class="mt-2 text-sm text-neutral-500">
+                  {entry.data.location}
+                </p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- CTA -->
+  <CTASection
+    title="Planning Your Wedding?"
+    description="We would love to capture your story. Get in touch to discuss your wedding photography."
+    primaryCta={{ text: 'Start Planning', href: '/contact/' }}
+    secondaryCta={{ text: 'View Packages', href: '/wedding-photography/' }}
+    variant="dark"
+    showContact={true}
+  />
+</BaseLayout>

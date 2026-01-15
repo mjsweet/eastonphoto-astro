@@ -1,0 +1,167 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import GalleryGrid from '../../components/GalleryGrid.astro';
+import CTASection from '../../components/CTASection.astro';
+import Button from '../../components/Button.astro';
+
+const galleryImages = [
+  { src: '/images/photos/europeswiss-8_blog.jpeg', alt: 'Intimate elopement in scenic location' },
+  { src: '/images/photos/LIM-5554.jpg', alt: 'Romantic elopement ceremony' },
+  { src: '/images/photos/LIM-5076.jpg', alt: 'Elopement couple portraits' },
+];
+
+const locations = [
+  {
+    name: 'Gold Coast Beaches',
+    description: 'From sunrise ceremonies to sunset vows, our beaches offer endless intimate backdrops.',
+  },
+  {
+    name: 'Hinterland Rainforest',
+    description: 'Springbrook and Tamborine Mountain provide magical rainforest settings.',
+  },
+  {
+    name: 'Scenic Lookouts',
+    description: 'Panoramic views from the hinterland overlooking the Gold Coast skyline.',
+  },
+  {
+    name: 'Destination Elopements',
+    description: 'We travel for intimate ceremonies anywhere in Australia or internationally.',
+  },
+];
+---
+
+<BaseLayout
+  title="Elopement Photography Gold Coast and Beyond"
+  description="Intimate elopement photography on the Gold Coast, hinterland and beyond. Packages for couples seeking a private, meaningful ceremony. From $800."
+>
+  <!-- Hero -->
+  <Hero
+    title="Elopement Photography"
+    subtitle="For couples who want an intimate, meaningful ceremony without the formality. Just the two of you, beautiful surroundings, and photographs to remember it all."
+    image="/images/photos/europeswiss-8_blog.jpeg"
+    imageAlt="Intimate elopement photography"
+    badge="From $800"
+    primaryCta={{ text: 'Plan Your Elopement', href: '/contact/' }}
+    size="lg"
+  />
+
+  <!-- Introduction -->
+  <section class="section-padding">
+    <div class="container-narrow">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-6 text-center">
+        Your Love, Your Way
+      </h2>
+      <div class="prose-custom text-lg text-center">
+        <p>
+          Not every love story needs a big wedding. Some couples prefer something more intimate. Just the two of you, exchanging vows in a place that means something, with no one watching except us.
+        </p>
+        <p>
+          Elopements are beautiful in their simplicity. Every moment is meaningful. Every glance is genuine. There is no rushing between moments or coordinating large groups. Just pure, authentic connection.
+        </p>
+        <p>
+          We specialise in capturing these intimate celebrations, whether on a secluded Gold Coast beach, in the rainforest hinterland, or at a destination that holds special meaning for you.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Locations -->
+  <section class="section-padding bg-neutral-50">
+    <div class="container-wide">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-12 text-center">
+        Elopement Locations
+      </h2>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        {locations.map((location) => (
+          <div class="bg-white p-8 rounded-lg shadow-sm">
+            <h3 class="text-xl font-serif font-semibold text-neutral-900 mb-3">
+              {location.name}
+            </h3>
+            <p class="text-neutral-600">
+              {location.description}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <p class="text-center text-neutral-600 mt-8">
+        Have somewhere special in mind? We love discovering new locations with our couples.
+      </p>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="section-padding">
+    <div class="container-wide">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-12 text-center">
+        Intimate Moments
+      </h2>
+      <GalleryGrid images={galleryImages} columns={3} />
+    </div>
+  </section>
+
+  <!-- What We Capture -->
+  <section class="section-padding bg-neutral-900 text-white">
+    <div class="container-narrow text-center">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold mb-8">
+        What We Capture
+      </h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div>
+          <h3 class="font-semibold mb-2">The Ceremony</h3>
+          <p class="text-neutral-300 text-sm">
+            Every moment of your vows, from the nervous anticipation to the joyful celebration.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold mb-2">The Details</h3>
+          <p class="text-neutral-300 text-sm">
+            The rings, the flowers, the carefully chosen outfit. The little things that matter.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold mb-2">The Portraits</h3>
+          <p class="text-neutral-300 text-sm">
+            Relaxed portraits in your chosen location. Just the two of you, celebrating your love.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="section-padding">
+    <div class="container-narrow text-center">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-6">
+        Elopement Packages
+      </h2>
+      <div class="prose-custom text-lg mx-auto">
+        <p>
+          <strong>Elopement Photography:</strong> Starting at $800
+        </p>
+        <p>
+          Our elopement packages include coverage of your ceremony and portraits in your chosen location. We typically spend 2-3 hours with you, capturing every moment of your intimate celebration.
+        </p>
+        <p>
+          Travel costs apply for locations outside the Gold Coast region.
+        </p>
+      </div>
+      <div class="mt-8">
+        <Button href="/contact/" variant="primary" size="lg">
+          Plan Your Elopement
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <CTASection
+    title="Ready for Something Intimate?"
+    description="Tell us about your vision. We would love to help you plan an elopement that is perfectly you."
+    primaryCta={{ text: 'Start Planning', href: '/contact/' }}
+    variant="default"
+    showContact={true}
+  />
+</BaseLayout>

@@ -1,0 +1,287 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import TestimonialCarousel from '../components/TestimonialCarousel.astro';
+import GalleryGrid from '../components/GalleryGrid.astro';
+import CTASection from '../components/CTASection.astro';
+import Button from '../components/Button.astro';
+
+const services = [
+  {
+    title: 'Wedding Photography',
+    description: 'Your wedding day passes quickly. The photos remain forever. We capture the warm laughs, soft glances and candid moments that tell your complete story.',
+    image: '/images/photos/Easton-GladesExpo-0340.jpg',
+    imageAlt: 'Beautiful wedding ceremony at Gold Coast venue',
+    href: '/wedding-photography/',
+    price: 'From $1,500',
+  },
+  {
+    title: 'Honeymoon Photography',
+    description: 'Celebrate your first days as a married couple with professional photographs in stunning Gold Coast locations. One-hour session. 100 edited images.',
+    image: '/images/photos/europeswiss-8_blog.jpeg',
+    imageAlt: 'Romantic honeymoon portrait in scenic location',
+    href: '/honeymoon-photography/',
+    price: '$495',
+  },
+  {
+    title: 'Portrait Photography',
+    description: 'Engagement sessions. Family portraits. Children\'s milestones. Professional headshots. We create relaxed, natural portraits that capture genuine personality.',
+    image: '/images/photos/slider_default_becky_2.jpg',
+    imageAlt: 'Natural portrait photography on the Gold Coast',
+    href: '/portrait-photography/',
+    price: 'From $195',
+  },
+  {
+    title: 'Party Booth',
+    description: 'Transform your event with our professional photo booth experience. Two or more hours of entertainment with props, professional lighting and an online gallery.',
+    image: '/images/photos/Jeffrey02-1086-120623.jpg',
+    imageAlt: 'Fun party booth photography at events',
+    href: '/partybooth/',
+    price: 'From $395',
+  },
+];
+
+const testimonials = [
+  {
+    quote: 'Josh and Kate were a pleasure to deal with throughout the wedding photography process. They met with us prior to the wedding to discuss our ideas, ensuring all our expectations were met. They provided creative input and gave us an overview of how the day would proceed. The day itself was seamless. We were very happy with how our wedding photos turned out. Not only are Josh and Kate very talented photographers, they have a genuine love for their work and weddings. This makes the photography process all the more enjoyable.',
+    author: 'M and T',
+    service: 'Gold Coast Wedding',
+  },
+  {
+    quote: 'We could not be happier with our wedding photos. Joshua and Kate captured every special moment with such skill and artistry. Their relaxed approach made us feel completely at ease, and the results are absolutely stunning. We will treasure these photos forever.',
+    author: 'Sarah and James',
+    service: 'Brisbane Wedding',
+  },
+  {
+    quote: 'Our engagement photos exceeded all expectations. The session was fun and relaxed, and the images are beautiful. We have received so many compliments. Cannot wait for them to photograph our wedding!',
+    author: 'Emma and Michael',
+    service: 'Engagement Session',
+  },
+];
+
+const galleryImages = [
+  { src: '/images/photos/LIM-.jpg', alt: 'Wedding ceremony at Gold Coast lighthouse' },
+  { src: '/images/photos/LIM-4747.jpg', alt: 'Bride and groom portrait' },
+  { src: '/images/photos/Jeffrey02-1027-120623.jpg', alt: 'Wedding ceremony details' },
+  { src: '/images/photos/LIM-5076.jpg', alt: 'First kiss as husband and wife' },
+  { src: '/images/photos/europeswiss-8_blog.jpeg', alt: 'Romantic honeymoon in the Swiss Alps' },
+  { src: '/images/photos/LIM-5554.jpg', alt: 'Sunset wedding portraits' },
+];
+
+const credentials = [
+  '15+ Years in Business',
+  'Hundreds of Weddings Photographed',
+  'Bond University Graduate',
+  'Destination Wedding Specialists',
+];
+
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": ["LocalBusiness", "Photographer"],
+  "@id": "https://eastonphoto.com/#localbusiness",
+  "name": "Easton Photography",
+  "alternateName": "Easton Photo",
+  "url": "https://eastonphoto.com",
+  "telephone": "+61-411-890-870",
+  "email": "hello@eastonphoto.com",
+  "priceRange": "$$",
+  "image": [
+    "https://eastonphoto.com/images/photos/Easton-GladesExpo-0340.jpg"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Gold Coast",
+    "addressRegion": "QLD",
+    "addressCountry": "AU"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": -28.0167,
+    "longitude": 153.4000
+  },
+  "areaServed": [
+    { "@type": "City", "name": "Gold Coast" },
+    { "@type": "City", "name": "Brisbane" },
+    { "@type": "City", "name": "Sydney" }
+  ],
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "09:00",
+      "closes": "17:00"
+    }
+  ],
+  "founder": [
+    { "@type": "Person", "name": "Joshua Easton" },
+    { "@type": "Person", "name": "Katrina Easton" }
+  ],
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5",
+    "reviewCount": "50"
+  }
+};
+---
+
+<BaseLayout
+  title="Wedding Photographer Gold Coast | Joshua and Kate Easton | Since 2010"
+  description="Award-winning Gold Coast wedding photographers with 15+ years experience. Husband-wife team Joshua and Kate Easton capture timeless, photo-journalistic moments. Serving Brisbane, Sydney and destinations worldwide."
+  schema={localBusinessSchema}
+>
+  <!-- Hero Section -->
+  <Hero
+    title="Your Love Story, Beautifully Told"
+    subtitle="Timeless wedding and portrait photography by Joshua and Kate Easton. Gold Coast photographers with 15+ years of capturing life's most precious moments."
+    image="/images/photos/LIM-5554.jpg"
+    imageAlt="Wedding photography on the Gold Coast"
+    primaryCta={{ text: 'Plan Your Photography Session', href: '/contact/' }}
+    secondaryCta={{ text: 'View Our Wedding Gallery', href: '/gallery/weddings/' }}
+    size="lg"
+  />
+
+  <!-- Introduction Section -->
+  <section class="section-padding">
+    <div class="container-wide">
+      <div class="max-w-3xl mx-auto text-center">
+        <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-6">
+          Remember This Moment
+        </h2>
+        <div class="prose-custom text-lg">
+          <p>
+            This is a dream job. Documenting real emotion. Capturing stories that matter. We take photos that spark beautiful memories and transport you back to feelings you never want to forget.
+          </p>
+          <p>
+            Our sessions are relaxed, light and fun. No forced smiles. No awkward poses. Just you, in your best light, being yourselves.
+          </p>
+          <p>
+            We are Joshua and Kate Easton, a husband-wife photography team based on the Gold Coast. Since 2010, we have photographed hundreds of weddings, engagements and family portraits across Australia and internationally.
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-2 md:grid-cols-4 gap-6">
+          {credentials.map((credential) => (
+            <div class="flex items-center gap-2 text-sm text-neutral-600">
+              <svg class="w-5 h-5 text-primary-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>{credential}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="section-padding bg-neutral-50">
+    <div class="container-wide">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-4">
+          How Can We Help You Remember?
+        </h2>
+        <p class="text-lg text-neutral-600 max-w-2xl mx-auto">
+          From weddings to portraits, we capture the moments that matter most to you.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {services.map((service) => (
+          <ServiceCard
+            title={service.title}
+            description={service.description}
+            image={service.image}
+            imageAlt={service.imageAlt}
+            href={service.href}
+            price={service.price}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio Preview Section -->
+  <section class="section-padding">
+    <div class="container-wide">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-4">
+          Our Recent Work
+        </h2>
+        <p class="text-lg text-neutral-600 max-w-2xl mx-auto">
+          A glimpse into the love stories we have had the honour of capturing.
+        </p>
+      </div>
+
+      <GalleryGrid images={galleryImages} columns={3} />
+
+      <div class="text-center mt-10">
+        <Button href="/gallery/" variant="outline" size="lg">
+          Explore Full Gallery
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Teaser Section -->
+  <section class="section-padding bg-neutral-900 text-white">
+    <div class="container-wide">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="aspect-4/3 rounded-lg overflow-hidden">
+          <img
+            src="/images/photos/slider_default_becky_2.jpg"
+            alt="Joshua and Kate Easton, Gold Coast wedding photographers"
+            class="w-full h-full object-cover"
+            loading="lazy"
+          />
+        </div>
+        <div>
+          <h2 class="text-3xl md:text-4xl font-serif font-semibold mb-6">
+            Meet Joshua and Kate
+          </h2>
+          <div class="text-neutral-300 space-y-4">
+            <p>
+              We are not just photographers. We are storytellers, artists, and romantics at heart. As a husband-wife team, we understand the connection between couples because we live it every day.
+            </p>
+            <p>
+              Joshua brings formal training from Bond University and 20+ years in visual arts. Kate comes from a family of photographers spanning three generations. Together, we bring technical expertise and genuine warmth to every session.
+            </p>
+            <p>
+              Our approach is simple: meet every couple, understand their story, and capture it beautifully.
+            </p>
+          </div>
+          <div class="mt-8">
+            <Button href="/about/" variant="outline" class="border-white text-white hover:bg-white/10">
+              Learn More About Us
+            </Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="section-padding">
+    <div class="container-wide">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-4">
+          What Our Clients Say
+        </h2>
+      </div>
+
+      <div class="max-w-4xl mx-auto px-8">
+        <TestimonialCarousel testimonials={testimonials} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA Section -->
+  <CTASection
+    title="Your Story Deserves to Be Remembered"
+    description="Every love story is unique. Every family moment matters. We would love to hear about yours."
+    primaryCta={{ text: 'Start the Conversation', href: '/contact/' }}
+    secondaryCta={{ text: 'View Pricing', href: '/pricing/' }}
+    variant="default"
+    showContact={true}
+  />
+</BaseLayout>

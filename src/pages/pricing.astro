@@ -1,0 +1,339 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import CTASection from '../components/CTASection.astro';
+import Button from '../components/Button.astro';
+
+const services = [
+  {
+    name: 'Wedding Photography',
+    price: 'From $1,500',
+    description: 'Full wedding coverage tailored to your day. We meet with you beforehand, photograph your complete celebration and deliver professionally edited images within 4 to 6 weeks.',
+    includes: [
+      'Pre-wedding consultation',
+      'Coverage customised to your timeline',
+      'Professional editing',
+      'Digital gallery with print rights',
+      'Delivery within 4-6 weeks',
+    ],
+    note: 'Packages customised based on ceremony and reception locations, duration needed, and album options.',
+    cta: { text: 'Request Wedding Pricing', href: '/contact/' },
+  },
+  {
+    name: 'Honeymoon Photography',
+    price: '$495 per location',
+    description: 'Perfect for couples visiting the Gold Coast on honeymoon or celebrating romantic getaways.',
+    includes: [
+      'One-hour photography session',
+      '100 professionally edited photographs',
+      'Images in colour and black and white',
+      'Digital gallery for downloading',
+      'Local expertise on stunning locations',
+    ],
+    cta: { text: 'Book Honeymoon Session', href: '/contact/' },
+  },
+  {
+    name: 'Portrait Photography',
+    price: 'From $195',
+    description: 'Natural, relaxed portraits for engagements, families, children and professional needs.',
+    includes: [
+      'Pre-session consultation',
+      'Location scouting and recommendations',
+      'Professional editing',
+      'Digital gallery',
+      'Delivery within 2 weeks',
+    ],
+    note: 'Session fees vary based on type, duration and location requirements.',
+    cta: { text: 'Request Portrait Pricing', href: '/contact/' },
+  },
+  {
+    name: 'Party Booth',
+    price: 'From $395',
+    description: 'Professional photo booth entertainment for weddings, birthdays and events.',
+    includes: [
+      '2+ hours of photography',
+      'Professional equipment and lighting',
+      'Fun props collection',
+      'High-resolution images on USB',
+      'Online gallery for guest access',
+    ],
+    note: 'Pricing varies based on duration and location.',
+    cta: { text: 'Request Party Booth Quote', href: '/contact/' },
+  },
+];
+
+const valuePoints = [
+  {
+    title: '15+ Years of Expertise',
+    description: 'Joshua and Kate have photographed hundreds of weddings and countless portrait sessions since 2010.',
+  },
+  {
+    title: 'Professional Equipment',
+    description: 'We use professional Canon cameras and lenses specifically chosen for wedding and portrait photography.',
+  },
+  {
+    title: 'Personal Service',
+    description: 'We meet every couple before their wedding. You are never just a booking to us.',
+  },
+  {
+    title: 'Timely Delivery',
+    description: 'Wedding photographs delivered within 4 to 6 weeks. Portrait sessions within 2 weeks.',
+  },
+  {
+    title: 'Husband-Wife Team',
+    description: 'Two photographers who work seamlessly together, capturing both sides of your celebration.',
+  },
+];
+
+const pricingSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Wedding Photography Pricing",
+  "description": "View Easton Photography's wedding and portrait photography packages and pricing.",
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+          "@type": "Product",
+          "name": "Wedding Photography Package",
+          "offers": { "@type": "Offer", "price": "1500", "priceCurrency": "AUD" }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "item": {
+          "@type": "Product",
+          "name": "Honeymoon Photography Session",
+          "offers": { "@type": "Offer", "price": "495", "priceCurrency": "AUD" }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "item": {
+          "@type": "Product",
+          "name": "Portrait Session",
+          "offers": { "@type": "Offer", "price": "195", "priceCurrency": "AUD" }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "item": {
+          "@type": "Product",
+          "name": "Partybooth Hire",
+          "offers": { "@type": "Offer", "price": "395", "priceCurrency": "AUD" }
+        }
+      }
+    ]
+  }
+};
+---
+
+<BaseLayout
+  title="Wedding Photography Prices Gold Coast | From $1,500"
+  description="Easton Photography pricing: wedding coverage from $1,500, portraits from $195, honeymoon sessions $495, party booth from $395. Request your customised Gold Coast photography quote."
+  schema={pricingSchema}
+>
+  <!-- Hero -->
+  <Hero
+    title="Investment in Memories"
+    subtitle="Professional photography that captures moments you will treasure for generations. Clear pricing. Customised packages. Exceptional value."
+    size="sm"
+    align="center"
+  />
+
+  <!-- Philosophy -->
+  <section class="section-padding">
+    <div class="container-narrow">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-6 text-center">
+        Why Photography Is Your Best Investment
+      </h2>
+      <div class="prose-custom text-lg text-center">
+        <p>
+          There is nothing quite like reflecting on photographs from life's most joyous occasions.
+        </p>
+        <p>
+          Your wedding day will pass in hours. Your children will grow up faster than you expect. Family gatherings change as generations come and go.
+        </p>
+        <p>
+          Photographs are the only investment that appreciates in emotional value over time. The images we create today become priceless heirlooms tomorrow.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section-padding bg-neutral-50">
+    <div class="container-wide">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-12 text-center">
+        Our Services
+      </h2>
+
+      <div class="grid lg:grid-cols-2 gap-8">
+        {services.map((service) => (
+          <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+            <div class="p-8">
+              <div class="flex items-start justify-between gap-4 mb-4">
+                <h3 class="text-2xl font-serif font-semibold text-neutral-900">
+                  {service.name}
+                </h3>
+                <span class="flex-shrink-0 px-4 py-2 bg-primary-50 text-primary-700 font-semibold rounded-full text-sm">
+                  {service.price}
+                </span>
+              </div>
+              <p class="text-neutral-600 mb-6">
+                {service.description}
+              </p>
+              <ul class="space-y-2 mb-6">
+                {service.includes.map((item) => (
+                  <li class="flex items-start gap-3">
+                    <svg class="w-5 h-5 text-primary-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="text-neutral-700 text-sm">{item}</span>
+                  </li>
+                ))}
+              </ul>
+              {service.note && (
+                <p class="text-sm text-neutral-500 italic mb-6">
+                  {service.note}
+                </p>
+              )}
+              <Button href={service.cta.href} variant="outline" size="md">
+                {service.cta.text}
+              </Button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Value -->
+  <section class="section-padding">
+    <div class="container-wide">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-12 text-center">
+        What You Get With Easton Photography
+      </h2>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {valuePoints.map((point) => (
+          <div class="text-center">
+            <h3 class="font-semibold text-neutral-900 mb-2">{point.title}</h3>
+            <p class="text-neutral-600 text-sm">{point.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- How to Book -->
+  <section class="section-padding bg-neutral-900 text-white">
+    <div class="container-wide">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold mb-12 text-center">
+        How to Book
+      </h2>
+
+      <div class="grid md:grid-cols-4 gap-8">
+        <div class="text-center">
+          <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 text-lg font-semibold">
+            1
+          </div>
+          <h3 class="font-semibold mb-2">Contact Us</h3>
+          <p class="text-neutral-300 text-sm">
+            Reach out through our form, email or phone.
+          </p>
+        </div>
+
+        <div class="text-center">
+          <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 text-lg font-semibold">
+            2
+          </div>
+          <h3 class="font-semibold mb-2">Receive Your Quote</h3>
+          <p class="text-neutral-300 text-sm">
+            We send detailed pricing and package recommendations.
+          </p>
+        </div>
+
+        <div class="text-center">
+          <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 text-lg font-semibold">
+            3
+          </div>
+          <h3 class="font-semibold mb-2">Meet With Us</h3>
+          <p class="text-neutral-300 text-sm">
+            We schedule a meeting to discuss your vision.
+          </p>
+        </div>
+
+        <div class="text-center">
+          <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 text-lg font-semibold">
+            4
+          </div>
+          <h3 class="font-semibold mb-2">Secure Your Date</h3>
+          <p class="text-neutral-300 text-sm">
+            A deposit locks in your date. Balance due 14 days before.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section-padding">
+    <div class="container-narrow">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-12 text-center">
+        Investment Questions
+      </h2>
+
+      <div class="space-y-6">
+        <div class="bg-neutral-50 p-6 rounded-lg">
+          <h3 class="font-semibold text-neutral-900 mb-2">Do you offer payment plans?</h3>
+          <p class="text-neutral-600">
+            We require a deposit to secure your date, with the balance due 14 days before your event. Contact us if you need to discuss alternative arrangements.
+          </p>
+        </div>
+
+        <div class="bg-neutral-50 p-6 rounded-lg">
+          <h3 class="font-semibold text-neutral-900 mb-2">What if we need to change our date?</h3>
+          <p class="text-neutral-600">
+            We understand plans change. Contact us as soon as possible, and we will work with you to reschedule based on our availability.
+          </p>
+        </div>
+
+        <div class="bg-neutral-50 p-6 rounded-lg">
+          <h3 class="font-semibold text-neutral-900 mb-2">Is travel included in wedding pricing?</h3>
+          <p class="text-neutral-600">
+            Gold Coast weddings are included in our standard pricing. For destinations outside our service area, we typically request coverage of flights, accommodation and transport.
+          </p>
+        </div>
+
+        <div class="bg-neutral-50 p-6 rounded-lg">
+          <h3 class="font-semibold text-neutral-900 mb-2">Can we get a discount for booking multiple services?</h3>
+          <p class="text-neutral-600">
+            Contact us to discuss package deals when booking multiple services (for example, engagement session plus wedding photography).
+          </p>
+        </div>
+      </div>
+
+      <div class="text-center mt-8">
+        <a href="/faq/" class="text-primary-600 hover:text-primary-700 font-medium">
+          View all frequently asked questions
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <CTASection
+    title="Ready to Invest in Your Memories?"
+    description="Contact us today to receive detailed pricing and discuss packages tailored to your needs."
+    primaryCta={{ text: 'Request Your Custom Quote', href: '/contact/' }}
+    variant="default"
+    showContact={true}
+  />
+</BaseLayout>

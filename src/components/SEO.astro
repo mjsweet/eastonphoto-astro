@@ -1,0 +1,99 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogImage?: string;
+  ogType?: string;
+  noindex?: boolean;
+  schema?: object | object[];
+}
+
+const {
+  title,
+  description,
+  canonical = Astro.url.href,
+  ogImage = '/images/og-default.jpg',
+  ogType = 'website',
+  noindex = false,
+  schema,
+} = Astro.props;
+
+const siteName = 'Easton Photography';
+const fullTitle = title.includes(siteName) ? title : `${title} | ${siteName}`;
+const ogImageUrl = new URL(ogImage, Astro.site).href;
+const canonicalUrl = new URL(canonical, Astro.site).href;
+
+// Organisation schema for site-wide usage
+const organisationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://eastonphoto.com/#organization",
+  "name": "Easton Photography",
+  "url": "https://eastonphoto.com",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://eastonphoto.com/images/easton-photography-logo.png",
+    "width": 300,
+    "height": 100
+  },
+  "description": "Professional wedding and portrait photography on the Gold Coast by Joshua and Katrina Easton.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Gold Coast",
+    "addressRegion": "QLD",
+    "addressCountry": "AU"
+  },
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "telephone": "+61-411-890-870",
+      "contactType": "customer service",
+      "areaServed": "AU",
+      "availableLanguage": ["English"]
+    }
+  ],
+  "sameAs": [
+    "https://www.facebook.com/eastonphoto",
+    "https://instagram.com/joshuaeaston",
+    "https://instagram.com/katrinaeaston"
+  ]
+};
+
+// Combine schemas if provided
+const allSchemas = schema
+  ? Array.isArray(schema)
+    ? [organisationSchema, ...schema]
+    : [organisationSchema, schema]
+  : [organisationSchema];
+---
+
+<!-- Primary Meta Tags -->
+<title>{fullTitle}</title>
+<meta name="title" content={fullTitle} />
+<meta name="description" content={description} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+
+<!-- Canonical -->
+<link rel="canonical" href={canonicalUrl} />
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content={ogType} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={ogImageUrl} />
+<meta property="og:site_name" content={siteName} />
+<meta property="og:locale" content="en_AU" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content={canonicalUrl} />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl} />
+
+<!-- Schema.org -->
+{allSchemas.map((schemaItem) => (
+  <script type="application/ld+json" set:html={JSON.stringify(schemaItem)} />
+))}

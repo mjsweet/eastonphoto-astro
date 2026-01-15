@@ -1,0 +1,126 @@
+---
+interface Testimonial {
+  quote: string;
+  author: string;
+  service?: string;
+}
+
+interface Props {
+  testimonials: Testimonial[];
+}
+
+const { testimonials } = Astro.props;
+---
+
+<div class="relative" x-data="{ active: 0 }">
+  <div class="overflow-hidden">
+    <div class="flex transition-transform duration-500 ease-in-out" id="testimonial-track">
+      {testimonials.map((testimonial, index) => (
+        <div
+          class="w-full flex-shrink-0 px-4"
+          data-testimonial-slide={index}
+        >
+          <blockquote class="max-w-3xl mx-auto text-center">
+            <svg class="mx-auto w-8 h-8 text-primary-300 mb-6" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+            </svg>
+            <p class="text-lg md:text-xl text-neutral-700 leading-relaxed italic">
+              {testimonial.quote}
+            </p>
+            <footer class="mt-6">
+              <cite class="not-italic">
+                <span class="block text-neutral-900 font-semibold">{testimonial.author}</span>
+                {testimonial.service && (
+                  <span class="text-sm text-neutral-500">{testimonial.service}</span>
+                )}
+              </cite>
+            </footer>
+          </blockquote>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  {testimonials.length > 1 && (
+    <>
+      <!-- Navigation Arrows -->
+      <button
+        type="button"
+        class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 md:-translate-x-4 p-2 bg-white rounded-full shadow-md text-neutral-700 hover:text-neutral-900 hover:shadow-lg transition-all focus-ring"
+        aria-label="Previous testimonial"
+        id="testimonial-prev"
+      >
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 md:translate-x-4 p-2 bg-white rounded-full shadow-md text-neutral-700 hover:text-neutral-900 hover:shadow-lg transition-all focus-ring"
+        aria-label="Next testimonial"
+        id="testimonial-next"
+      >
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+
+      <!-- Dots -->
+      <div class="flex justify-center gap-2 mt-8" id="testimonial-dots">
+        {testimonials.map((_, index) => (
+          <button
+            type="button"
+            class={`w-2 h-2 rounded-full transition-all ${index === 0 ? 'bg-primary-600 w-6' : 'bg-neutral-300 hover:bg-neutral-400'}`}
+            aria-label={`Go to testimonial ${index + 1}`}
+            data-testimonial-dot={index}
+          />
+        ))}
+      </div>
+    </>
+  )}
+</div>
+
+<script>
+  const track = document.getElementById('testimonial-track');
+  const slides = document.querySelectorAll('[data-testimonial-slide]');
+  const dots = document.querySelectorAll('[data-testimonial-dot]');
+  const prevBtn = document.getElementById('testimonial-prev');
+  const nextBtn = document.getElementById('testimonial-next');
+
+  if (track && slides.length > 1) {
+    let currentIndex = 0;
+    const totalSlides = slides.length;
+
+    function updateSlide(index: number) {
+      currentIndex = (index + totalSlides) % totalSlides;
+      track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+      dots.forEach((dot, i) => {
+        if (i === currentIndex) {
+          dot.classList.add('bg-primary-600', 'w-6');
+          dot.classList.remove('bg-neutral-300');
+        } else {
+          dot.classList.remove('bg-primary-600', 'w-6');
+          dot.classList.add('bg-neutral-300');
+        }
+      });
+    }
+
+    prevBtn?.addEventListener('click', () => updateSlide(currentIndex - 1));
+    nextBtn?.addEventListener('click', () => updateSlide(currentIndex + 1));
+
+    dots.forEach((dot, index) => {
+      dot.addEventListener('click', () => updateSlide(index));
+    });
+
+    // Auto-rotate every 6 seconds
+    let autoRotate = setInterval(() => updateSlide(currentIndex + 1), 6000);
+
+    // Pause on hover
+    track.parentElement?.addEventListener('mouseenter', () => clearInterval(autoRotate));
+    track.parentElement?.addEventListener('mouseleave', () => {
+      autoRotate = setInterval(() => updateSlide(currentIndex + 1), 6000);
+    });
+  }
+</script>

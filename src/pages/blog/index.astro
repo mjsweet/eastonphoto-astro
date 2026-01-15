@@ -1,0 +1,139 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import CTASection from '../../components/CTASection.astro';
+import { getCollection } from 'astro:content';
+
+const allPosts = await getCollection('blog', ({ data }) => {
+  return data.publishDate <= new Date();
+});
+
+const sortedPosts = allPosts.sort(
+  (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
+);
+
+const categories = [
+  { slug: 'wedding-planning', name: 'Wedding Planning' },
+  { slug: 'gold-coast-venues', name: 'Gold Coast Venues' },
+  { slug: 'photography-tips', name: 'Photography Tips' },
+  { slug: 'real-weddings', name: 'Real Weddings' },
+];
+
+const blogSchema = {
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "name": "Easton Photography Blog",
+  "description": "Wedding photography tips, Gold Coast venue guides and real wedding stories from Joshua and Katrina Easton.",
+  "url": "https://eastonphoto.com/blog/",
+  "author": { "@id": "https://eastonphoto.com/#organization" }
+};
+---
+
+<BaseLayout
+  title="Wedding Photography Blog | Tips, Venues and Real Weddings"
+  description="Expert wedding photography tips, Gold Coast venue guides and real wedding stories. Helpful advice from award-winning photographers Joshua and Katrina Easton."
+  schema={blogSchema}
+>
+  <!-- Hero -->
+  <Hero
+    title="Wedding Photography Blog"
+    subtitle="Tips, inspiration and real wedding stories from Gold Coast wedding photographers Joshua and Katrina Easton."
+    size="sm"
+    align="center"
+  />
+
+  <!-- Category Filter -->
+  <section class="py-8 border-b border-neutral-200">
+    <div class="container-wide">
+      <div class="flex flex-wrap justify-center gap-3">
+        <a
+          href="/blog/"
+          class="px-4 py-2 text-sm font-medium rounded-full bg-primary-600 text-white"
+        >
+          All Posts
+        </a>
+        {categories.map((category) => (
+          <a
+            href={`/blog/category/${category.slug}/`}
+            class="px-4 py-2 text-sm font-medium rounded-full bg-neutral-100 text-neutral-700 hover:bg-neutral-200 transition-colors"
+          >
+            {category.name}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog Posts -->
+  <section class="section-padding">
+    <div class="container-wide">
+      {sortedPosts.length > 0 ? (
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {sortedPosts.map((post) => (
+            <article class="group bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-lg transition-shadow">
+              {post.data.featuredImage && (
+                <a href={`/blog/${post.slug}/`} class="block aspect-video overflow-hidden">
+                  <img
+                    src={post.data.featuredImage}
+                    alt={post.data.featuredImageAlt || post.data.title}
+                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                </a>
+              )}
+              <div class="p-6">
+                <div class="flex items-center gap-3 text-sm text-neutral-500 mb-3">
+                  <time datetime={post.data.publishDate.toISOString()}>
+                    {post.data.publishDate.toLocaleDateString('en-AU', {
+                      day: 'numeric',
+                      month: 'long',
+                      year: 'numeric',
+                    })}
+                  </time>
+                  <span class="w-1 h-1 rounded-full bg-neutral-300"></span>
+                  <span class="capitalize">{post.data.category.replace('-', ' ')}</span>
+                </div>
+                <h2 class="font-serif text-xl font-semibold text-neutral-900 mb-3 group-hover:text-primary-600 transition-colors">
+                  <a href={`/blog/${post.slug}/`}>
+                    {post.data.title}
+                  </a>
+                </h2>
+                <p class="text-neutral-600 text-sm line-clamp-3 mb-4">
+                  {post.data.description}
+                </p>
+                <a
+                  href={`/blog/${post.slug}/`}
+                  class="inline-flex items-center gap-2 text-sm font-medium text-primary-600 hover:text-primary-700 transition-colors"
+                >
+                  Read More
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <div class="text-center py-16">
+          <h2 class="text-2xl font-serif font-semibold text-neutral-900 mb-4">
+            Coming Soon
+          </h2>
+          <p class="text-neutral-600 max-w-md mx-auto">
+            We are working on helpful articles about wedding photography, Gold Coast venues and photography tips. Check back soon for new content.
+          </p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <CTASection
+    title="Planning Your Wedding?"
+    description="We would love to capture your story. Get in touch to discuss your wedding photography."
+    primaryCta={{ text: 'Start Planning', href: '/contact/' }}
+    secondaryCta={{ text: 'View Our Work', href: '/gallery/' }}
+    variant="default"
+    showContact={true}
+  />
+</BaseLayout>

@@ -1,0 +1,96 @@
+---
+import Button from './Button.astro';
+
+interface Props {
+  title: string;
+  subtitle?: string;
+  image?: string;
+  imageAlt?: string;
+  primaryCta?: {
+    text: string;
+    href: string;
+  };
+  secondaryCta?: {
+    text: string;
+    href: string;
+  };
+  badge?: string;
+  overlay?: boolean;
+  size?: 'sm' | 'md' | 'lg' | 'full';
+  align?: 'left' | 'center';
+}
+
+const {
+  title,
+  subtitle,
+  image,
+  imageAlt = '',
+  primaryCta,
+  secondaryCta,
+  badge,
+  overlay = true,
+  size = 'lg',
+  align = 'center',
+} = Astro.props;
+
+const sizeStyles = {
+  sm: 'min-h-[40vh] py-16',
+  md: 'min-h-[60vh] py-20',
+  lg: 'min-h-[80vh] py-24',
+  full: 'min-h-screen py-24',
+};
+
+const alignStyles = {
+  left: 'text-left items-start',
+  center: 'text-center items-center',
+};
+---
+
+<section class={`relative flex items-center ${sizeStyles[size]}`}>
+  {image && (
+    <div class="absolute inset-0 z-0">
+      <img
+        src={image}
+        alt={imageAlt}
+        class="w-full h-full object-cover"
+        loading="eager"
+      />
+      {overlay && (
+        <div class="absolute inset-0 bg-neutral-900/40"></div>
+      )}
+    </div>
+  )}
+
+  <div class={`container-wide relative z-10 flex flex-col ${alignStyles[align]}`}>
+    {badge && (
+      <span class="inline-block mb-4 px-4 py-1.5 bg-primary-600 text-white text-sm font-medium rounded-full">
+        {badge}
+      </span>
+    )}
+
+    <h1 class={`text-4xl md:text-5xl lg:text-6xl font-serif font-semibold ${image ? 'text-white' : 'text-neutral-900'} max-w-4xl text-balance`}>
+      {title}
+    </h1>
+
+    {subtitle && (
+      <p class={`mt-6 text-lg md:text-xl ${image ? 'text-neutral-100' : 'text-neutral-600'} max-w-2xl`}>
+        {subtitle}
+      </p>
+    )}
+
+    {(primaryCta || secondaryCta) && (
+      <div class="mt-8 flex flex-col sm:flex-row gap-4">
+        {primaryCta && (
+          <Button href={primaryCta.href} variant="primary" size="lg">
+            {primaryCta.text}
+          </Button>
+        )}
+        {secondaryCta && (
+          <Button href={secondaryCta.href} variant={image ? 'outline' : 'secondary'} size="lg" class={image ? 'border-white text-white hover:bg-white/10' : ''}>
+            {secondaryCta.text}
+          </Button>
+        )}
+      </div>
+    )}
+  </div>
+</section>

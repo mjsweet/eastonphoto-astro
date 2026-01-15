@@ -1,0 +1,256 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import CTASection from '../components/CTASection.astro';
+import Button from '../components/Button.astro';
+
+const credentials = [
+  { label: '15+ years', description: 'photographing weddings and portraits' },
+  { label: 'Hundreds of weddings', description: 'captured across Australia and internationally' },
+  { label: 'Bond University', description: 'multimedia degree (Joshua, 2003)' },
+  { label: 'Three generations', description: 'of photography heritage (Kate\'s family)' },
+  { label: 'Destination weddings', description: 'in Bali, Germany, Switzerland, UK, Italy, Fiji' },
+  { label: 'Australia-wide', description: 'coverage including Gold Coast, Brisbane, Sydney' },
+];
+
+const personSchemaJoshua = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://eastonphoto.com/about/#joshua-easton",
+  "name": "Joshua Easton",
+  "jobTitle": "Wedding Photographer",
+  "description": "Joshua earned a multimedia degree from Bond University in 2003 and has worked in graphic design and creative art direction.",
+  "image": "https://eastonphoto.com/images/photos/slider_default_becky_2.jpg",
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Bond University" },
+  "knowsAbout": ["Wedding Photography", "Portrait Photography", "Graphic Design"],
+  "sameAs": ["https://instagram.com/joshuaeaston"],
+  "worksFor": { "@id": "https://eastonphoto.com/#organization" }
+};
+
+const personSchemaKate = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://eastonphoto.com/about/#katrina-easton",
+  "name": "Katrina Easton",
+  "alternateName": "Kate Easton",
+  "jobTitle": "Wedding Photographer",
+  "description": "Kate grew up in northern Sydney and has lived on the Gold Coast for over 10 years. Photography runs in her family.",
+  "image": "https://eastonphoto.com/images/photos/slider_default_becky_2.jpg",
+  "knowsAbout": ["Wedding Photography", "Portrait Photography", "Children Photography", "Maternity Photography"],
+  "sameAs": ["https://instagram.com/katrinaeaston"],
+  "worksFor": { "@id": "https://eastonphoto.com/#organization" }
+};
+---
+
+<BaseLayout
+  title="About Joshua and Kate Easton | Gold Coast Wedding Photographers | Since 2010"
+  description="Meet Joshua and Kate Easton, the husband-wife team behind Easton Photography. 15+ years capturing weddings and portraits on the Gold Coast. Bond University trained. Three generations of photography heritage."
+  schema={[personSchemaJoshua, personSchemaKate]}
+>
+  <!-- Hero -->
+  <Hero
+    title="Meet Joshua and Kate"
+    subtitle="A husband-wife photography team with a shared passion for capturing life's most meaningful moments. Based on the Gold Coast since 2010."
+    image="/images/photos/slider_default_becky_2.jpg"
+    imageAlt="Joshua and Kate Easton, Gold Coast wedding photographers"
+    size="md"
+  />
+
+  <!-- Our Story -->
+  <section class="section-padding">
+    <div class="container-narrow">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-6 text-center">
+        Our Story
+      </h2>
+      <div class="prose-custom text-lg">
+        <p>
+          We are Joshua and Kate Easton. We are photographers. We are also husband and wife.
+        </p>
+        <p>
+          This combination shapes everything we do. We understand the connection between couples because we live it. We know the chaos and joy of family life. We bring genuine warmth to every session because photography is not just our job. It is how we document our own lives.
+        </p>
+        <p>
+          Since 2010, we have photographed hundreds of weddings, engagements, families and portraits across Australia and internationally. From intimate Gold Coast ceremonies to destination weddings in Europe, from newborn sessions to golden anniversary celebrations.
+        </p>
+        <p>
+          Every story is different. Every one matters to us.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Joshua -->
+  <section class="section-padding bg-neutral-50">
+    <div class="container-wide">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="aspect-4/3 rounded-lg overflow-hidden">
+          <img
+            src="/images/photos/Jeffrey02-1027-120623.jpg"
+            alt="Joshua Easton, Gold Coast photographer"
+            class="w-full h-full object-cover"
+            loading="lazy"
+          />
+        </div>
+        <div>
+          <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-6">
+            Joshua Easton
+          </h2>
+          <div class="prose-custom">
+            <p>
+              Joshua earned a multimedia degree from Bond University in 2003. He has spent 20+ years working in graphic design and creative art direction, designing brands, identities, packages and magazines.
+            </p>
+            <p>
+              But design and photography are different crafts.
+            </p>
+            <p>
+              "Design is ordered, methodical and rarely gives surprises," Joshua explains. "Capturing a photograph includes a mysterious element of surprise. I see myself as more of a conductor than a technician."
+            </p>
+            <p>
+              Joshua's photography journey began with a 3-megapixel camera. His pursuit of quality led him to collect 15 film cameras and invest deeply in learning the craft from its foundation. Today, he shoots with professional Canon equipment but maintains a deep appreciation for light's magic and the surprise that makes photography art.
+            </p>
+          </div>
+          <div class="mt-6">
+            <a
+              href="https://instagram.com/joshuaeaston"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 text-primary-600 hover:text-primary-700 font-medium"
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" />
+              </svg>
+              @joshuaeaston
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kate -->
+  <section class="section-padding">
+    <div class="container-wide">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="order-2 lg:order-1">
+          <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-6">
+            Kate Easton
+          </h2>
+          <div class="prose-custom">
+            <p>
+              Photography runs in Kate's blood. Literally.
+            </p>
+            <p>
+              Her father was a professional photographer. Her German great-grandfather was a photographer over a century ago in Europe. When Kate visited her family in Germany, she saw the heritage firsthand, reinforcing her belief in "documenting life and capturing memories" as a life dedication.
+            </p>
+            <p>
+              Kate grew up in northern Sydney before moving to the Gold Coast over 15 years ago. She ran Ashford Studio, specialising in children's, family, baby and maternity photography. This experience built her expertise in working with families and creating relaxed environments where people feel comfortable.
+            </p>
+            <p>
+              Today, she brings that warmth and experience to Easton Photography. She is known by her European name Katrina but goes by Kate.
+            </p>
+          </div>
+          <div class="mt-6">
+            <a
+              href="https://instagram.com/katrinaeaston"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 text-primary-600 hover:text-primary-700 font-medium"
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" />
+              </svg>
+              @katrinaeaston
+            </a>
+          </div>
+        </div>
+        <div class="order-1 lg:order-2 aspect-4/3 rounded-lg overflow-hidden">
+          <img
+            src="/images/photos/LIM-5136.jpg"
+            alt="Kate Easton, Gold Coast photographer"
+            class="w-full h-full object-cover"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why We Work -->
+  <section class="section-padding bg-primary-600 text-white">
+    <div class="container-narrow text-center">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold mb-8">
+        Why We Work
+      </h2>
+      <div class="grid md:grid-cols-3 gap-8 text-left">
+        <div>
+          <h3 class="font-semibold mb-2">We Understand Couples</h3>
+          <p class="text-primary-100">
+            We know how partners communicate without words. We recognise the private jokes. We see the meaningful glances. Because we share those moments ourselves.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold mb-2">We Share the Load</h3>
+          <p class="text-primary-100">
+            At weddings, one of us can follow the bride while the other captures the groom. We photograph from two angles. We never miss a moment.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold mb-2">We Bring Balance</h3>
+          <p class="text-primary-100">
+            Joshua's design background provides technical precision. Kate's family photography experience brings warmth. Together, we cover every aspect.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Approach -->
+  <section class="section-padding">
+    <div class="container-narrow text-center">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-6">
+        Our Approach
+      </h2>
+      <p class="text-2xl font-serif text-primary-600 mb-8">
+        Relaxed. Elegant. Fun.
+      </p>
+      <div class="prose-custom text-lg mx-auto text-left">
+        <p>
+          We believe the best photographs happen when people feel comfortable. That is why we always meet couples before their wedding. Why we chat with families before portrait sessions. Why we never rush.
+        </p>
+        <p>
+          Our photo-journalistic approach means capturing moments as they naturally unfold. The ceremony. The speeches. The first dance. But also the moments-between-the-moments. The quiet glances. The shared laughs. The details that tell your unique story.
+        </p>
+        <p>
+          We take pride in creating photographs that feel authentic. No forced poses. No artificial expressions. Just you, at your best, in beautiful light.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Credentials -->
+  <section class="section-padding bg-neutral-50">
+    <div class="container-wide">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-12 text-center">
+        Our Experience
+      </h2>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {credentials.map((cred) => (
+          <div class="bg-white p-6 rounded-lg shadow-sm">
+            <span class="block text-primary-600 font-semibold mb-1">{cred.label}</span>
+            <span class="text-neutral-600">{cred.description}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <CTASection
+    title="Let Us Tell Your Story"
+    description="We would love to hear about your upcoming wedding, portrait session or special event."
+    primaryCta={{ text: 'Get in Touch', href: '/contact/' }}
+    variant="dark"
+    showContact={true}
+  />
+</BaseLayout>

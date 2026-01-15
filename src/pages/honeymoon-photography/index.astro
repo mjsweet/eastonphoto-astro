@@ -1,0 +1,233 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import GalleryGrid from '../../components/GalleryGrid.astro';
+import CTASection from '../../components/CTASection.astro';
+import Button from '../../components/Button.astro';
+
+const inclusions = [
+  { label: 'Duration', value: 'One-hour photography session' },
+  { label: 'Deliverables', value: '100 professionally edited photographs' },
+  { label: 'Formats', value: 'Every image in colour and black and white' },
+  { label: 'Delivery', value: 'Digital gallery for easy downloading' },
+  { label: 'Expertise', value: 'Local photographers who know the best spots' },
+];
+
+const locations = [
+  { name: 'Beaches', description: 'From iconic Burleigh to hidden stretches of coast' },
+  { name: 'Rainforest', description: 'Springbrook, Tamborine Mountain and the hinterland' },
+  { name: 'Bushland', description: 'Natural settings with Australian character' },
+  { name: 'City', description: 'Urban locations with architectural interest' },
+  { name: 'Byron Bay', description: 'We travel to this popular nearby destination' },
+];
+
+const galleryImages = [
+  { src: '/images/photos/europeswiss-8_blog.jpeg', alt: 'Romantic honeymoon photography' },
+  { src: '/images/photos/LIM-5554.jpg', alt: 'Couple portraits at sunset' },
+  { src: '/images/photos/LIM-5076.jpg', alt: 'Romantic beach photography' },
+];
+
+const perfectFor = [
+  {
+    title: 'Interstate Honeymooners',
+    description: 'Visiting the Gold Coast from Sydney, Melbourne or elsewhere in Australia? Take home professional photographs of your romantic getaway.',
+  },
+  {
+    title: 'International Couples',
+    description: 'Travelling from overseas to experience Australia? Our honeymoon sessions give you stunning photographs and local expertise in one package.',
+  },
+  {
+    title: 'Anniversary Celebrations',
+    description: 'Not technically your honeymoon? We photograph couples celebrating their love at any stage. Anniversaries, vow renewals and romantic getaways all welcome.',
+  },
+];
+---
+
+<BaseLayout
+  title="Honeymoon Photography Gold Coast | $495 Session | 100 Professional Photos"
+  description="Celebrate your honeymoon with professional photography on the Gold Coast. $495 includes one-hour session and 100 edited photos in colour and black and white. Local photographers know the best locations."
+>
+  <!-- Hero -->
+  <Hero
+    title="Celebrate Your Honeymoon in Photos"
+    subtitle="Professional photography at stunning Gold Coast locations. One-hour session. 100 edited images. Memories that last forever."
+    image="/images/photos/europeswiss-8_blog.jpeg"
+    imageAlt="Romantic honeymoon photography"
+    badge="$495 per location"
+    primaryCta={{ text: 'Book Your Session', href: '/contact/' }}
+    size="lg"
+  />
+
+  <!-- Introduction -->
+  <section class="section-padding">
+    <div class="container-narrow">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-6 text-center">
+        Your First Adventure as Newlyweds
+      </h2>
+      <div class="prose-custom text-lg text-center">
+        <p>
+          You have just married the love of your life. Now you are exploring a beautiful destination together. These are some of the happiest days you will ever experience.
+        </p>
+        <p>
+          Let us help you remember them.
+        </p>
+        <p>
+          Our honeymoon photography sessions capture the joy, romance and adventure of this special time. Whether you are visiting the Gold Coast from interstate, or travelling from overseas to experience Australia, we know the perfect locations to create stunning photographs.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- What's Included -->
+  <section class="section-padding bg-neutral-50">
+    <div class="container-wide">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-12 text-center">
+        What Your Session Includes
+      </h2>
+
+      <div class="max-w-3xl mx-auto">
+        <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+          {inclusions.map((item, index) => (
+            <div class={`flex justify-between items-center p-4 ${index !== inclusions.length - 1 ? 'border-b border-neutral-100' : ''}`}>
+              <span class="font-medium text-neutral-900">{item.label}</span>
+              <span class="text-neutral-600">{item.value}</span>
+            </div>
+          ))}
+          <div class="bg-primary-50 p-6 text-center">
+            <span class="text-3xl font-serif font-semibold text-primary-700">$495</span>
+            <span class="text-neutral-600 ml-2">per location</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Locations -->
+  <section class="section-padding">
+    <div class="container-wide">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-6 text-center">
+        Discover the Gold Coast Through Our Lens
+      </h2>
+      <p class="text-lg text-neutral-600 text-center max-w-2xl mx-auto mb-12">
+        After 15+ years photographing on the Gold Coast, we know locations that tourists never find. We will recommend the ideal backdrop for your style.
+      </p>
+
+      <div class="grid md:grid-cols-5 gap-6">
+        {locations.map((location) => (
+          <div class="text-center">
+            <h3 class="font-semibold text-neutral-900 mb-2">{location.name}</h3>
+            <p class="text-sm text-neutral-600">{location.description}</p>
+          </div>
+        ))}
+      </div>
+
+      <p class="text-center text-neutral-600 mt-8">
+        Not sure where to shoot? Tell us what you love, and we will suggest the perfect spot.
+      </p>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="section-padding bg-neutral-900 text-white">
+    <div class="container-wide">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold mb-12 text-center">
+        Honeymoon Gallery
+      </h2>
+      <GalleryGrid images={galleryImages} columns={3} />
+    </div>
+  </section>
+
+  <!-- Perfect For -->
+  <section class="section-padding">
+    <div class="container-wide">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-12 text-center">
+        Perfect For
+      </h2>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        {perfectFor.map((item) => (
+          <div class="bg-neutral-50 p-8 rounded-lg">
+            <h3 class="text-xl font-serif font-semibold text-neutral-900 mb-3">
+              {item.title}
+            </h3>
+            <p class="text-neutral-600">
+              {item.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="section-padding bg-primary-600 text-white">
+    <div class="container-narrow">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold mb-12 text-center">
+        How It Works
+      </h2>
+
+      <div class="grid md:grid-cols-3 gap-8 text-center">
+        <div>
+          <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 text-lg font-semibold">
+            1
+          </div>
+          <h3 class="font-semibold mb-2">Contact Us</h3>
+          <p class="text-primary-100 text-sm">
+            Share your honeymoon dates and preferences.
+          </p>
+        </div>
+
+        <div>
+          <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 text-lg font-semibold">
+            2
+          </div>
+          <h3 class="font-semibold mb-2">We Plan Together</h3>
+          <p class="text-primary-100 text-sm">
+            We suggest locations and confirm timing.
+          </p>
+        </div>
+
+        <div>
+          <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 text-lg font-semibold">
+            3
+          </div>
+          <h3 class="font-semibold mb-2">Enjoy Your Session</h3>
+          <p class="text-primary-100 text-sm">
+            Photos delivered within 2 weeks.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Photographers -->
+  <section class="section-padding">
+    <div class="container-narrow text-center">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-6">
+        Your Honeymoon Photographers
+      </h2>
+      <div class="prose-custom text-lg mx-auto">
+        <p>
+          We are Joshua and Kate Easton, a husband-wife photography team. We understand romance because we live it every day.
+        </p>
+        <p>
+          Together, we bring technical expertise and genuine warmth to every session. We will make you feel comfortable, guide you naturally and capture authentic moments of connection.
+        </p>
+      </div>
+      <div class="mt-8">
+        <Button href="/about/" variant="outline" size="lg">
+          Learn More About Us
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <CTASection
+    title="Book Your Honeymoon Session"
+    description="Popular dates book quickly, especially during peak tourist seasons. Contact us early to secure your preferred date."
+    primaryCta={{ text: 'Reserve Your Session', href: '/contact/' }}
+    variant="default"
+    showContact={true}
+  />
+</BaseLayout>

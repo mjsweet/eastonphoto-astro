@@ -1,0 +1,150 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import GalleryGrid from '../../components/GalleryGrid.astro';
+import CTASection from '../../components/CTASection.astro';
+import Button from '../../components/Button.astro';
+
+const galleryImages = [
+  { src: '/images/photos/LIM-4747.jpg', alt: 'Engagement photography session' },
+  { src: '/images/photos/Jeffrey02-1027-120623.jpg', alt: 'Romantic engagement portraits' },
+  { src: '/images/photos/europeswiss-8_blog.jpeg', alt: 'Couple in beautiful location' },
+];
+
+const reasons = [
+  {
+    title: 'Save-the-Dates',
+    description: 'Beautiful images to announce your engagement and upcoming wedding to friends and family.',
+  },
+  {
+    title: 'Wedding Decor',
+    description: 'Use your engagement photos for guestbooks, welcome signs and table decorations.',
+  },
+  {
+    title: 'Get Comfortable',
+    description: 'Spending time in front of our cameras before the wedding helps you feel natural on the big day.',
+  },
+  {
+    title: 'Practice Together',
+    description: 'Learn how you photograph best as a couple, making your wedding photos even better.',
+  },
+];
+---
+
+<BaseLayout
+  title="Engagement Photography Gold Coast | Pre-Wedding Shoots"
+  description="Celebrate your engagement with a professional photography session on the Gold Coast. Natural, relaxed portraits at stunning locations. View our gallery."
+>
+  <!-- Hero -->
+  <Hero
+    title="Engagement Photography"
+    subtitle="Celebrate this exciting chapter with beautiful photographs. Perfect for save-the-dates, wedding decor, and getting comfortable with us before your big day."
+    image="/images/photos/LIM-4747.jpg"
+    imageAlt="Engagement photography on the Gold Coast"
+    primaryCta={{ text: 'Book Your Session', href: '/contact/' }}
+    size="lg"
+  />
+
+  <!-- Introduction -->
+  <section class="section-padding">
+    <div class="container-narrow">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-6 text-center">
+        You Are Getting Married
+      </h2>
+      <div class="prose-custom text-lg text-center">
+        <p>
+          Before the big day comes, let us capture this exciting chapter. Engagement sessions serve double duty. You get beautiful photographs to share your news and use for save-the-dates. You also get comfortable with us before your wedding day.
+        </p>
+        <p>
+          We recommend scheduling your engagement session a few months before the wedding. This gives you images for invitations and helps us understand your style.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Engagement Sessions -->
+  <section class="section-padding bg-neutral-50">
+    <div class="container-wide">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-12 text-center">
+        Why Book an Engagement Session?
+      </h2>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        {reasons.map((reason) => (
+          <div class="text-center">
+            <h3 class="text-lg font-semibold text-neutral-900 mb-2">
+              {reason.title}
+            </h3>
+            <p class="text-neutral-600 text-sm">
+              {reason.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="section-padding">
+    <div class="container-wide">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-12 text-center">
+        Engagement Gallery
+      </h2>
+      <GalleryGrid images={galleryImages} columns={3} />
+    </div>
+  </section>
+
+  <!-- The Experience -->
+  <section class="section-padding bg-neutral-900 text-white">
+    <div class="container-narrow text-center">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold mb-8">
+        What to Expect
+      </h2>
+      <div class="text-neutral-300 space-y-4 max-w-2xl mx-auto">
+        <p>
+          Your engagement session is relaxed and fun. We will take you to a beautiful location, whether a favourite beach, the hinterland rainforest, or somewhere with personal meaning to you.
+        </p>
+        <p>
+          Sessions typically last 1-2 hours. We guide you gently, prompt genuine interactions, and capture real moments of connection between you.
+        </p>
+        <p>
+          Your edited images are delivered within 2 weeks, ready for save-the-dates and sharing.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bundled with Wedding -->
+  <section class="section-padding">
+    <div class="container-narrow text-center">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-6">
+        Pair With Your Wedding
+      </h2>
+      <div class="prose-custom text-lg mx-auto">
+        <p>
+          Many couples book their engagement session as part of their wedding photography package. This gives you the best value and ensures a seamless experience from engagement through to your wedding day.
+        </p>
+        <p>
+          Contact us to discuss combined packages and availability.
+        </p>
+      </div>
+      <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+        <Button href="/contact/" variant="primary" size="lg">
+          Enquire Now
+        </Button>
+        <Button href="/wedding-photography/" variant="outline" size="lg">
+          View Wedding Packages
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <CTASection
+    title="Recently Engaged?"
+    description="Congratulations! We would love to hear your story and discuss capturing this special time."
+    primaryCta={{ text: 'Get in Touch', href: '/contact/' }}
+    variant="default"
+    showContact={true}
+  />
+</BaseLayout>

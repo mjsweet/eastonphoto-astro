@@ -1,0 +1,220 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import GalleryGrid from '../../components/GalleryGrid.astro';
+import CTASection from '../../components/CTASection.astro';
+import Button from '../../components/Button.astro';
+
+const sessionTypes = [
+  {
+    title: 'Engagement Sessions',
+    description: 'Celebrate your engagement with beautiful photographs. Perfect for save-the-dates and wedding decor. A great way to get comfortable with us before your wedding day.',
+    href: '/portrait-photography/engagement/',
+    icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>`,
+  },
+  {
+    title: 'Family Portraits',
+    description: 'Families change constantly. Children grow. New members arrive. Our relaxed approach works for groups of all sizes and ages, creating natural portraits you will treasure.',
+    href: '/portrait-photography/family/',
+    icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>`,
+  },
+  {
+    title: 'Children and Milestones',
+    description: 'First birthdays. Starting school. Growing up happens quickly. We create relaxed environments where children can be themselves, capturing genuine moments of personality.',
+    href: '/portrait-photography/',
+    icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`,
+  },
+  {
+    title: 'Maternity Photography',
+    description: 'Pregnancy is a remarkable time. Our maternity sessions celebrate this special period with beautiful, natural photographs in locations meaningful to you.',
+    href: '/portrait-photography/',
+    icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>`,
+  },
+];
+
+const galleryImages = [
+  { src: '/images/photos/slider_default_becky_2.jpg', alt: 'Natural portrait photography' },
+  { src: '/images/photos/Jeffrey02-1027-120623.jpg', alt: 'Couple portrait session' },
+  { src: '/images/photos/LIM-4747.jpg', alt: 'Engagement photography' },
+  { src: '/images/photos/LIM-5136.jpg', alt: 'Family portrait' },
+];
+---
+
+<BaseLayout
+  title="Portrait Photographer Gold Coast | Family, Engagement and Children | From $195"
+  description="Natural, relaxed portrait photography on the Gold Coast from $195. Engagement sessions, family portraits and children's milestones by Joshua and Kate Easton. 15+ years experience."
+>
+  <!-- Hero -->
+  <Hero
+    title="Portrait Photography That Captures Who You Really Are"
+    subtitle="Natural, relaxed portraits for families, couples and individuals. Gold Coast photographers with 15+ years experience creating images you will treasure forever."
+    image="/images/photos/slider_default_becky_2.jpg"
+    imageAlt="Natural portrait photography on the Gold Coast"
+    badge="From $195"
+    primaryCta={{ text: 'Book Your Portrait Session', href: '/contact/' }}
+    size="lg"
+  />
+
+  <!-- Introduction -->
+  <section class="section-padding">
+    <div class="container-narrow">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-6 text-center">
+        Real People. Real Moments. Real Photographs.
+      </h2>
+      <div class="prose-custom text-lg text-center">
+        <p>
+          Children grow up. Families evolve. Relationships deepen. These moments deserve to be remembered.
+        </p>
+        <p>
+          Our portrait sessions are relaxed and fun. We guide you gently but never force poses. The result? Natural photographs that capture genuine personality and connection.
+        </p>
+        <p>
+          Whether you are celebrating an engagement, documenting your growing family or capturing a milestone birthday, we create portraits you will display proudly for years to come.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Session Types -->
+  <section class="section-padding bg-neutral-50">
+    <div class="container-wide">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-12 text-center">
+        Portrait Sessions We Offer
+      </h2>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        {sessionTypes.map((session) => (
+          <div class="bg-white p-8 rounded-lg shadow-sm">
+            <div class="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center mb-6 text-primary-600" set:html={session.icon}>
+            </div>
+            <h3 class="text-xl font-serif font-semibold text-neutral-900 mb-3">
+              {session.title}
+            </h3>
+            <p class="text-neutral-600 mb-4">
+              {session.description}
+            </p>
+            <a href={session.href} class="text-primary-600 hover:text-primary-700 font-medium inline-flex items-center gap-1">
+              Learn more
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Approach -->
+  <section class="section-padding">
+    <div class="container-wide">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="aspect-4/3 rounded-lg overflow-hidden">
+          <img
+            src="/images/photos/Jeffrey02-1027-120623.jpg"
+            alt="Natural, relaxed portrait session"
+            class="w-full h-full object-cover"
+            loading="lazy"
+          />
+        </div>
+        <div>
+          <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-6">
+            Our Approach to Portraits
+          </h2>
+          <div class="space-y-6">
+            <div>
+              <h3 class="font-semibold text-neutral-900 mb-2">We Get to Know You First</h3>
+              <p class="text-neutral-600">
+                Every session starts with conversation. We want to understand your personality, relationships and what you hope to capture.
+              </p>
+            </div>
+            <div>
+              <h3 class="font-semibold text-neutral-900 mb-2">We Find the Right Location</h3>
+              <p class="text-neutral-600">
+                Rather than using the same locations everyone else uses, we take you somewhere special. After 15+ years on the Gold Coast, we know all the hidden gems.
+              </p>
+            </div>
+            <div>
+              <h3 class="font-semibold text-neutral-900 mb-2">We Guide, Not Direct</h3>
+              <p class="text-neutral-600">
+                We do not believe in rigid posing. Instead, we guide you naturally into positions that look good while feeling comfortable.
+              </p>
+            </div>
+            <div>
+              <h3 class="font-semibold text-neutral-900 mb-2">We Deliver Quickly</h3>
+              <p class="text-neutral-600">
+                Portrait sessions are delivered within 2 weeks. Selected images may appear on our blog within days.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Credentials -->
+  <section class="section-padding bg-primary-600 text-white">
+    <div class="container-narrow text-center">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold mb-6">
+        Photography Runs in Our Family
+      </h2>
+      <div class="text-lg text-primary-100 space-y-4 max-w-2xl mx-auto">
+        <p>
+          Kate comes from a family of photographers spanning three generations. Her father was a professional photographer. Her German great-grandfather practised the craft in Europe over a century ago.
+        </p>
+        <p>
+          Before partnering with Joshua at Easton Photography, Kate ran Ashford Studio, specialising in children's, family, baby and maternity photography.
+        </p>
+        <p>
+          This heritage and experience means we truly understand how to work with families and capture genuine moments.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="section-padding">
+    <div class="container-wide">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-12 text-center">
+        Portrait Gallery
+      </h2>
+      <GalleryGrid images={galleryImages} columns={2} />
+      <div class="text-center mt-10">
+        <Button href="/gallery/portraits/" variant="outline" size="lg">
+          View Full Portrait Gallery
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Investment -->
+  <section class="section-padding bg-neutral-50">
+    <div class="container-narrow text-center">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-6">
+        Investment
+      </h2>
+      <div class="prose-custom text-lg mx-auto">
+        <p>
+          <strong>Portrait Sessions:</strong> Starting at $195
+        </p>
+        <p>
+          Session fees vary based on duration, location and specific requirements. Contact us to discuss your needs and receive a customised quote.
+        </p>
+      </div>
+      <div class="mt-8">
+        <Button href="/contact/" variant="primary" size="lg">
+          Get Your Portrait Quote
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <CTASection
+    title="Ready to Capture Your Story?"
+    description="Whether it is an engagement, family portrait or milestone celebration, we would love to help you remember."
+    primaryCta={{ text: 'Book Your Session', href: '/contact/' }}
+    variant="dark"
+    showContact={true}
+  />
+</BaseLayout>

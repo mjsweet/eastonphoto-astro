@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import GalleryGrid from '../../components/GalleryGrid.astro';
+import CTASection from '../../components/CTASection.astro';
+
+const images = [
+  { src: '/images/photos/slider_default_becky_2.jpg', alt: 'Natural portrait photography' },
+  { src: '/images/photos/LIM-4747.jpg', alt: 'Couple portrait session' },
+  { src: '/images/photos/Jeffrey02-1027-120623.jpg', alt: 'Engagement photography' },
+  { src: '/images/photos/LIM-5136.jpg', alt: 'Family portrait' },
+  { src: '/images/photos/LIM-4757.jpg', alt: 'Romantic couple portrait' },
+];
+---
+
+<BaseLayout
+  title="Portrait Photography Gallery | Engagement and Family"
+  description="Browse our portrait photography gallery featuring engagement, family and couples sessions on the Gold Coast. Natural, relaxed photography."
+>
+  <!-- Hero -->
+  <Hero
+    title="Portrait Photography Gallery"
+    subtitle="Engagement sessions, family portraits and personal milestones. Natural, relaxed photography that captures genuine personality."
+    image="/images/photos/slider_default_becky_2.jpg"
+    imageAlt="Portrait photography portfolio"
+    size="md"
+  />
+
+  <!-- Gallery -->
+  <section class="section-padding">
+    <div class="container-wide">
+      <GalleryGrid images={images} columns={3} />
+    </div>
+  </section>
+
+  <!-- Portrait Types -->
+  <section class="section-padding bg-neutral-50">
+    <div class="container-wide">
+      <h2 class="text-3xl md:text-4xl font-serif font-semibold text-neutral-900 mb-12 text-center">
+        Portrait Sessions We Offer
+      </h2>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+        <div class="p-6">
+          <h3 class="font-semibold text-neutral-900 mb-2">Engagement</h3>
+          <p class="text-sm text-neutral-600">
+            Celebrate your engagement with beautiful photographs.
+          </p>
+        </div>
+        <div class="p-6">
+          <h3 class="font-semibold text-neutral-900 mb-2">Family</h3>
+          <p class="text-sm text-neutral-600">
+            Capture your growing family in natural settings.
+          </p>
+        </div>
+        <div class="p-6">
+          <h3 class="font-semibold text-neutral-900 mb-2">Children</h3>
+          <p class="text-sm text-neutral-600">
+            Document milestones as your children grow.
+          </p>
+        </div>
+        <div class="p-6">
+          <h3 class="font-semibold text-neutral-900 mb-2">Maternity</h3>
+          <p class="text-sm text-neutral-600">
+            Celebrate pregnancy with elegant portraits.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <CTASection
+    title="Ready for Your Portrait Session?"
+    description="Whether it is an engagement, family portrait or personal milestone, we would love to capture your story."
+    primaryCta={{ text: 'Book Your Session', href: '/contact/' }}
+    secondaryCta={{ text: 'View Packages', href: '/portrait-photography/' }}
+    variant="dark"
+    showContact={true}
+  />
+</BaseLayout>
